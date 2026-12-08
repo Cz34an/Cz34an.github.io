@@ -422,36 +422,58 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 @keyframes asg { 0%, 30% { opacity: 1; } 46%, 88% { opacity: 0; } 100% { opacity: 1; } }
 .art { width: 100%; height: auto; overflow: visible; }
 
-/* web illustration: a click on the site lands as a new inquiry */
-.aw-frame { fill: #fff; stroke: var(--graphite); stroke-width: 2.5; }
-.aw-ink { fill: var(--graphite); } .aw-soft { fill: var(--cream-2); } .aw-yel { fill: var(--yellow); stroke: var(--graphite); stroke-width: 2; }
-.aw-lavb { fill: var(--mint); } .aw-yelb { fill: var(--yellow); }
-.aw-h { font: 800 21px var(--display); fill: var(--graphite); letter-spacing: -0.04em; }
-.aw-cta { fill: var(--yellow); stroke: var(--graphite); stroke-width: 2.5; }
-.aw-cta-t { font: 700 14px var(--text); fill: var(--graphite); }
-.aw-path { fill: none; stroke: var(--graphite); stroke-width: 2; stroke-dasharray: 3 6; }
-.aw-cursor { fill: var(--graphite); stroke: #fff; stroke-width: 1.5; }
-.aw-fly { fill: var(--yellow); stroke: var(--graphite); stroke-width: 2; offset-path: path("M180 206 C240 206 236 70 300 70"); offset-rotate: 0deg; opacity: 0; }
-.aw-ih { font: 800 16px var(--display); fill: var(--graphite); letter-spacing: -0.03em; }
-.aw-ct { font: 800 13px var(--text); fill: var(--graphite); }
-.aw-rowbg { fill: var(--cream); stroke: var(--graphite); stroke-width: 2; }
-.aw-env { fill: #fff; stroke: var(--graphite); stroke-width: 2; }
-.aw-env-l { fill: none; stroke: var(--graphite); stroke-width: 2; }
-.aw-rt { font: 700 12.5px var(--text); fill: var(--graphite); }
-.aw-rs { font: 600 11px var(--text); fill: var(--on-light-2); }
+/* web illustration: a click on the site lands as a new inquiry; both windows wear the hero mockup's browser chrome */
+.art-web { --mk-cream: #f1efe6; --mk-mute: #8d8a7c; --mk-mint: #9fd1bc; --mk-line: #4a4c44; }
+.aw-win { fill: var(--graphite-2); stroke: var(--graphite); stroke-width: 2.5; }
+.aw-barbg { fill: none; }
+.aw-sep { stroke: var(--mk-line); stroke-width: 1.5; }
+.aw-d1, .aw-d2, .aw-d3 { fill: none; stroke-width: 1.4; }
+.aw-d1 { stroke: #ef8c6f; } .aw-d2 { stroke: var(--yellow); } .aw-d3 { stroke: var(--mk-mint); }
+.aw-url { fill: none; stroke: var(--mk-line); stroke-width: 1.3; }
+.aw-lock { fill: none; stroke: var(--mk-mint); stroke-width: 1.2; }
+.aw-u { font: 600 8px var(--text); fill: var(--on-dark-2); }
+.aw-logo { fill: none; stroke: var(--mk-mint); stroke-width: 1.5; }
+.aw-brand { font: 800 7.5px var(--text); letter-spacing: 0.16em; fill: var(--mk-cream); }
+.aw-nav { fill: var(--mk-line); }
+.aw-pill { fill: none; stroke: var(--yellow); stroke-width: 1.4; }
+.aw-pill-t { font: 700 7.5px var(--text); fill: var(--yellow); }
+.aw-dots { stroke: var(--mk-mute); stroke-width: 1; stroke-dasharray: 2 3; }
+.aw-h { font: 800 25px var(--text); fill: var(--mk-cream); letter-spacing: -0.03em; }
+.aw-soft { fill: var(--mk-line); }
+.aw-cream { fill: #6f7067; }
+.aw-cta { fill: var(--yellow); }
+.aw-cta-t { font: 700 12.5px var(--text); fill: var(--graphite); }
+.aw-card { fill: none; stroke: var(--mk-mint); stroke-width: 1.4; }
+.aw-mpill { fill: none; stroke: var(--mk-mint); stroke-width: 1.2; }
+.aw-mdot { fill: var(--mk-mint); }
+.aw-path { fill: none; stroke: var(--yellow); stroke-width: 1.6; stroke-dasharray: 2 4; }
+.aw-cursor { fill: var(--mk-cream); stroke: var(--graphite); stroke-width: 1.5; stroke-linejoin: round; }
+.aw-fly { fill: var(--yellow); stroke: var(--graphite); stroke-width: 1.5; offset-path: path("M164 176 C214 176 234 170 283 170"); offset-rotate: 0deg; offset-anchor: 9px 7px; opacity: 0; }
+.aw-fly path { fill: none; }
+.aw-ih { font: 800 15px var(--text); fill: var(--mk-cream); letter-spacing: -0.02em; }
+.aw-yel { fill: var(--yellow); }
+.aw-ct { font: 800 10.5px var(--text); fill: var(--graphite); }
+.aw-rowbg { fill: none; stroke: var(--mk-line); stroke-width: 1.4; }
+.aw-rowbg-new { stroke: var(--mk-mint); }
+.aw-env { fill: none; stroke: var(--mk-mint); stroke-width: 1.3; stroke-linejoin: round; }
+.aw-rt { font: 700 11px var(--text); fill: var(--mk-cream); }
+.aw-rs { font: 600 9px var(--text); fill: var(--mk-mute); }
+.aw-new { fill: none; stroke: var(--yellow); stroke-width: 1.2; }
+.aw-newdot { fill: var(--yellow); }
+.aw-newt { font: 800 7.5px var(--text); letter-spacing: 0.06em; fill: var(--yellow); }
 .art-web .aw-cursor { transform-box: view-box; animation: awc 7s var(--ease) infinite; }
-@keyframes awc { 0%, 6% { transform: translate(230px, 300px); } 18%, 100% { transform: translate(150px, 200px); } 20% { transform: translate(150px, 200px) scale(0.85); } 23% { transform: translate(150px, 200px); } }
+@keyframes awc { 0%, 6% { transform: translate(214px, 262px); } 18%, 100% { transform: translate(140px, 178px); } 20% { transform: translate(140px, 178px) scale(0.85); } 23% { transform: translate(140px, 178px); } }
 .art-web .aw-cta { animation: awb 7s steps(1) infinite; }
-@keyframes awb { 0%, 18% { fill: var(--yellow); } 19%, 24% { fill: var(--graphite); } 25%, 100% { fill: var(--yellow); } }
+@keyframes awb { 0%, 18% { fill: var(--yellow); } 19%, 24% { fill: var(--mk-cream); } 25%, 100% { fill: var(--yellow); } }
 .art-web .aw-fly { animation: awf 7s var(--ease) infinite; }
-@keyframes awf { 0%, 20% { offset-distance: 0%; opacity: 0; } 22% { opacity: 1; } 34% { offset-distance: 100%; opacity: 1; } 36%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes awf { 0%, 20% { offset-distance: 0%; opacity: 0; } 22% { opacity: 1; } 36%, 37% { offset-distance: 100%; opacity: 1; } 40%, 100% { offset-distance: 100%; opacity: 0; } }
 .art-web .aw-row { transform-box: view-box; animation: awrn 7s var(--ease) infinite; }
 .art-web .aw-row[style*="--i:0"] { animation-name: awr0; }
-@keyframes awr0 { 0%, 34% { transform: translateY(-14px); opacity: 0; } 40%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes awr0 { 0%, 36% { opacity: 0; } 39%, 92% { opacity: 1; } 100% { opacity: 0; } }
 .art-web .aw-row:not([style*="--i:0"]) { animation-name: awrn; }
-@keyframes awrn { 0%, 34% { transform: translateY(-58px); opacity: 1; } 40%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes awrn { 0%, 28% { transform: translateY(-46px); opacity: 1; } 35%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
 .art-web .aw-count { transform-box: fill-box; transform-origin: center; animation: awn 7s var(--ease) infinite; }
-@keyframes awn { 0%, 36% { transform: scale(0); } 42%, 90% { transform: none; } 100% { transform: scale(0); } }
+@keyframes awn { 0%, 37% { transform: scale(0); } 42%, 90% { transform: none; } 100% { transform: scale(0); } }
 
 /* speed illustration: load bars shrink from before to after */
 .as-cap { font: 800 15px var(--display); fill: var(--graphite); letter-spacing: -0.02em; }
