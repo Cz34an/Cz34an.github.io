@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Verdana, Tahoma, Arial, sans-serif">
+  <title>Illustrative "before": a dated, cluttered company website</title>
+  <rect width="1200" height="900" fill="#e9e6df"/>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7fb5"/><stop offset="1" stop-color="#2c4a7a"/></linearGradient>
+  <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c75a"/><stop offset="1" stop-color="#d8902a"/></linearGradient></defs>
+  <rect width="1200" height="120" fill="url(#g)"/>
+  <text x="40" y="74" font-size="40" font-weight="700" fill="#fff" font-style="italic">Twoja Firma</text>
+  <text x="40" y="104" font-size="15" fill="#d6e2f5">Profesjonalne usługi od 2009 roku!!!</text>
+  <rect x="760" y="34" width="390" height="52" rx="4" fill="#fff" opacity="0.9"/>
+  <text x="780" y="67" font-size="16" fill="#777">Szukaj...</text>
+  <rect y="120" width="1200" height="44" fill="#1f3558"/>
+  <g font-size="15" fill="#fff" font-weight="700"><text x="40" y="148">STRONA GŁÓWNA</text><text x="215" y="148">O NAS</text><text x="305" y="148">OFERTA</text><text x="400" y="148">GALERIA</text><text x="505" y="148">AKTUALNOŚCI</text><text x="650" y="148">CENNIK</text><text x="745" y="148">KONTAKT</text></g>
+  <rect x="40" y="190" width="800" height="300" fill="#b7c3cf"/>
+  <rect x="40" y="420" width="800" height="70" fill="#000" opacity="0.45"/>
+  <text x="60" y="465" font-size="26" fill="#fff" font-weight="700">Witamy na naszej stronie internetowej!</text>
+  <circle cx="420" cy="320" r="40" fill="#97a6b5"/>
+  <rect x="870" y="190" width="290" height="300" fill="#fff" stroke="#c9c4b8"/>
+  <rect x="870" y="190" width="290" height="38" fill="#2c4a7a"/>
+  <text x="884" y="216" font-size="15" fill="#fff" font-weight="700">AKTUALNOŚCI</text>
+  <g fill="#bdb8ac"><rect x="886" y="248" width="250" height="10"/><rect x="886" y="268" width="210" height="10"/><rect x="886" y="300" width="250" height="10"/><rect x="886" y="320" width="190" height="10"/><rect x="886" y="352" width="240" height="10"/><rect x="886" y="372" width="220" height="10"/></g>
+  <rect x="886" y="410" width="258" height="58" rx="6" fill="url(#b)"/>
+  <text x="1015" y="446" font-size="17" fill="#5a3500" font-weight="700" text-anchor="middle">KLIKNIJ TUTAJ!</text>
+  <g fill="#fff" stroke="#c9c4b8"><rect x="40" y="515" width="250" height="355"/><rect x="315" y="515" width="250" height="355"/><rect x="590" y="515" width="250" height="355"/></g>
+  <g fill="#cfd6dd"><rect x="52" y="527" width="226" height="130"/><rect x="327" y="527" width="226" height="130"/><rect x="602" y="527" width="226" height="130"/></g>
+  <g font-size="17" fill="#2c4a7a" font-weight="700"><text x="52" y="690">Usługa nr 1</text><text x="327" y="690">Usługa nr 2</text><text x="602" y="690">Usługa nr 3</text></g>
+  <g fill="#c8c3b7"><rect x="52" y="710" width="220" height="9"/><rect x="52" y="728" width="200" height="9"/><rect x="52" y="746" width="215" height="9"/><rect x="52" y="764" width="160" height="9"/><rect x="327" y="710" width="220" height="9"/><rect x="327" y="728" width="190" height="9"/><rect x="327" y="746" width="210" height="9"/><rect x="602" y="710" width="220" height="9"/><rect x="602" y="728" width="205" height="9"/><rect x="602" y="746" width="180" height="9"/></g>
+  <g font-size="13" fill="#2f6bd0" text-decoration="underline"><text x="52" y="845">czytaj więcej &gt;&gt;</text><text x="327" y="845">czytaj więcej &gt;&gt;</text><text x="602" y="845">czytaj więcej &gt;&gt;</text></g>
+  <rect x="870" y="515" width="290" height="355" fill="#fff" stroke="#c9c4b8"/>
+  <text x="884" y="548" font-size="15" fill="#2c4a7a" font-weight="700">ODWIEDZIŁO NAS:</text>
+  <rect x="884" y="566" width="160" height="34" fill="#111"/>
+  <text x="892" y="590" font-size="20" fill="#5f5" font-family="Courier New, monospace">0 0 4 1 7 2</text>
+  <g fill="#bdb8ac"><rect x="884" y="630" width="250" height="10"/><rect x="884" y="650" width="200" height="10"/><rect x="884" y="670" width="230" height="10"/></g>
+</svg>

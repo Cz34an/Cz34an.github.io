@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Illustrative render of a training-plan management app for a coach</title>
+  <rect width="1600" height="1000" fill="#f6f6f3"/>
+  <!-- sidebar -->
+  <rect width="340" height="1000" fill="#16201b"/>
+  <rect x="36" y="36" width="30" height="30" rx="6" fill="#9be15d"/>
+  <text x="80" y="59" font-size="21" font-weight="700" fill="#eef2ea">Coach panel</text>
+  <text x="36" y="132" font-size="14" font-weight="600" fill="#8d9a91" letter-spacing="1">CLIENTS</text>
+  <g font-size="18" font-weight="500">
+    <rect x="20" y="152" width="300" height="56" rx="6" fill="#243229"/>
+    <circle cx="58" cy="180" r="17" fill="#9be15d"/><text x="58" y="186" font-size="14" font-weight="700" fill="#16201b" text-anchor="middle">AK</text>
+    <text x="88" y="186" fill="#eef2ea">Anna K.</text>
+    <circle cx="58" cy="246" r="17" fill="#3a4a40"/><text x="58" y="252" font-size="14" font-weight="700" fill="#cfd8d1" text-anchor="middle">TW</text>
+    <text x="88" y="252" fill="#b8c3bb">Tomasz W.</text>
+    <circle cx="58" cy="312" r="17" fill="#3a4a40"/><text x="58" y="318" font-size="14" font-weight="700" fill="#cfd8d1" text-anchor="middle">MZ</text>
+    <text x="88" y="318" fill="#b8c3bb">Magda Z.</text>
+    <circle cx="58" cy="378" r="17" fill="#3a4a40"/><text x="58" y="384" font-size="14" font-weight="700" fill="#cfd8d1" text-anchor="middle">PR</text>
+    <text x="88" y="384" fill="#b8c3bb">Piotr R.</text>
+    <circle cx="58" cy="444" r="17" fill="#3a4a40"/><text x="58" y="450" font-size="14" font-weight="700" fill="#cfd8d1" text-anchor="middle">JL</text>
+    <text x="88" y="450" fill="#b8c3bb">Julia L.</text>
+  </g>
+  <rect x="36" y="900" width="268" height="52" rx="6" fill="none" stroke="#3a4a40" stroke-width="2"/>
+  <text x="170" y="933" font-size="17" font-weight="600" fill="#cfd8d1" text-anchor="middle">+ Add a client</text>
+  <!-- header -->
+  <text x="400" y="88" font-size="36" font-weight="800" fill="#16201b" letter-spacing="-0.8">Anna K. — training plan</text>
+  <text x="400" y="124" font-size="18" fill="#6a716b">Goal: strength and mobility · 3 sessions a week</text>
+  <rect x="1324" y="56" width="216" height="50" rx="6" fill="#16201b"/>
+  <text x="1432" y="88" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Send plan</text>
+  <!-- week grid -->
+  <g font-size="16" font-weight="600" fill="#6a716b">
+    <text x="400" y="190">MON</text><text x="560" y="190">TUE</text><text x="720" y="190">WED</text><text x="880" y="190">THU</text><text x="1040" y="190">FRI</text><text x="1200" y="190">SAT</text><text x="1360" y="190">SUN</text>
+  </g>
+  <rect x="400" y="206" width="1140" height="1" fill="#dedfd8"/>
+  <g>
+    <rect x="400" y="226" width="144" height="300" rx="8" fill="#ffffff" stroke="#dedfd8"/>
+    <rect x="400" y="226" width="144" height="6" rx="3" fill="#9be15d"/>
+    <text x="414" y="262" font-size="16" font-weight="700" fill="#16201b">Workout A</text>
+    <g font-size="14" fill="#3f4741"><text x="414" y="298">Squat</text><text x="414" y="318" fill="#8a918b">4 × 8</text><text x="414" y="352">Rowing</text><text x="414" y="372" fill="#8a918b">3 × 10</text><text x="414" y="406">Plank</text><text x="414" y="426" fill="#8a918b">3 × 45 s</text></g>
+    <rect x="720" y="226" width="144" height="300" rx="8" fill="#ffffff" stroke="#dedfd8"/>
+    <rect x="720" y="226" width="144" height="6" rx="3" fill="#9be15d"/>
+    <text x="734" y="262" font-size="16" font-weight="700" fill="#16201b">Workout B</text>
+    <g font-size="14" fill="#3f4741"><text x="734" y="298">Deadlift</text><text x="734" y="318" fill="#8a918b">4 × 6</text><text x="734" y="352">Bench press</text><text x="734" y="372" fill="#8a918b">3 × 10</text><text x="734" y="406">Lunges</text><text x="734" y="426" fill="#8a918b">3 × 12</text></g>
+    <rect x="1040" y="226" width="144" height="300" rx="8" fill="#ffffff" stroke="#dedfd8"/>
+    <rect x="1040" y="226" width="144" height="6" rx="3" fill="#f0b84a"/>
+    <text x="1054" y="262" font-size="16" font-weight="700" fill="#16201b">Mobility</text>
+    <g font-size="14" fill="#3f4741"><text x="1054" y="298">Hips</text><text x="1054" y="318" fill="#8a918b">10 min</text><text x="1054" y="352">Upper back</text><text x="1054" y="372" fill="#8a918b">8 min</text></g>
+    <g fill="none" stroke="#e3e4dd" stroke-dasharray="6 6" stroke-width="2">
+      <rect x="560" y="226" width="144" height="300" rx="8"/><rect x="880" y="226" width="144" height="300" rx="8"/><rect x="1200" y="226" width="144" height="300" rx="8"/><rect x="1360" y="226" width="144" height="300" rx="8"/>
+    </g>
+  </g>
+  <!-- progress + notes -->
+  <rect x="400" y="566" width="700" height="380" rx="10" fill="#ffffff" stroke="#dedfd8"/>
+  <text x="432" y="612" font-size="20" font-weight="700" fill="#16201b">Progress: squat</text>
+  <g stroke="#ecede7"><line x1="432" y1="700" x2="1068" y2="700"/><line x1="432" y1="780" x2="1068" y2="780"/><line x1="432" y1="860" x2="1068" y2="860"/></g>
+  <polyline points="440,880 520,860 600,850 680,820 760,800 840,770 920,750 1000,720 1060,700" fill="none" stroke="#16201b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#9be15d" stroke="#16201b" stroke-width="3"><circle cx="1060" cy="700" r="8"/></g>
+  <rect x="1140" y="566" width="400" height="380" rx="10" fill="#ffffff" stroke="#dedfd8"/>
+  <text x="1172" y="612" font-size="20" font-weight="700" fill="#16201b">Notes from Anna</text>
+  <rect x="1172" y="640" width="336" height="96" rx="8" fill="#f1f6ea"/>
+  <text x="1190" y="676" font-size="15" fill="#3f4741">My knee no longer hurts,</text>
+  <text x="1190" y="700" font-size="15" fill="#3f4741">we can add weight.</text>
+  <rect x="1172" y="756" width="336" height="72" rx="8" fill="#f4f4f0"/>
+  <text x="1190" y="798" font-size="15" fill="#3f4741">Thursday as planned.</text>
+</svg>

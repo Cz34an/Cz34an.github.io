@@ -1,837 +1,365 @@
-<!DOCTYPE html>
-<html lang="pl" class="scroll-smooth">
+<!doctype html>
+<html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pod50 - Witamy</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <style>
-        /* Custom Tailwind Configuration - Colors and fontFamily extensions removed */
-
-        /* Custom CSS Classes for Theme Colors and Fonts */
-        .custom-text-primary-green { color: #4CAF50; }
-        .custom-bg-primary-green { background-color: #4CAF50; }
-        .custom-hover-text-primary-green:hover { color: #4CAF50; }
-        .custom-hover-bg-primary-green:hover { background-color: #4CAF50; }
-        .custom-hover-text-white:hover { color: #FFFFFF; }
-
-
-        .custom-text-secondary-green { color: #8BC34A; }
-        .custom-bg-secondary-green { background-color: #8BC34A; }
-        .custom-hover-text-secondary-green:hover { color: #8BC34A; }
-        
-        .custom-text-accent-yellow { color: #FFC107; }
-        .custom-bg-accent-yellow { background-color: #FFC107; }
-        .custom-hover-text-accent-yellow:hover { color: #e6ac00; } 
-        .custom-hover-bg-accent-yellow:hover { background-color: #e6ac00; }
-        
-        .custom-text-dark { color: #333333; }
-        .custom-bg-dark { background-color: #333333; }
-        .custom-hover-bg-dark:hover { background-color: #222222; }
-
-
-        .custom-bg-light { background-color: #F9F9F9; }
-        .custom-text-light { color: #F9F9F9; }
-        
-        .custom-text-white { color: #FFFFFF; }
-
-
-        .custom-font-roboto-sans { font-family: 'Roboto', sans-serif; } 
-        .custom-font-lato { font-family: 'Lato', sans-serif; }
-        .custom-font-hero-heading { 
-            font-family: 'Roboto', sans-serif; 
-            font-weight: 700; 
-        }
-
-        .custom-gradient-stats {
-            background-image: linear-gradient(to bottom right, #E8F5E9, #DCEDC8); 
-        }
-
-
-        /* Additional custom styles */
-        body {
-            overflow-x: hidden; 
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        #main-nav {
-            position: sticky;
-            top: 0;
-            z-index: 50; 
-            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
-        
-        .carousel-container { 
-            -webkit-overflow-scrolling: touch; 
-        }
-        
-        .product-carousel-wrapper { 
-            position: relative; 
-        }
-
-        .product-carousel-wrapper::before,
-        .product-carousel-wrapper::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0; 
-            width: 80px; 
-            z-index: 15; 
-            pointer-events: none; 
-            transition: opacity 0.3s ease-in-out;
-            opacity: 0; 
-        }
-        .product-carousel-wrapper::before { 
-            left: 0;
-            background: linear-gradient(to right, rgba(255, 255, 255, 1) 20%, rgba(255, 255, 255, 0) 100%);
-        }
-        .product-carousel-wrapper::after { 
-            right: 0;
-            background: linear-gradient(to left, rgba(255, 255, 255, 1) 20%, rgba(255, 255, 255, 0) 100%);
-        }
-        .product-carousel-wrapper.show-left-shadow::before,
-        .product-carousel-wrapper.show-right-shadow::after {
-            opacity: 1;
-        }
-
-        .carousel-item {
-            flex: 0 0 auto; 
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
-        .carousel-item:hover {
-            transform: translateY(-5px); 
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
-        }
-
-
-        #mobile-menu-button { display: block; }
-        #desktop-menu-links { display: none; } 
-        #desktop-menu-cta { display: none; } 
-
-
-        @media (min-width: 1024px) { 
-            #mobile-menu-button { display: none; }
-            #desktop-menu-links { display: flex; } 
-            #desktop-menu-cta { display: flex; } 
-            #mobile-menu { display: none !important; }
-        }
-
-        .stat-number {
-            display: block; 
-        }
-
-        .carousel-arrow {
-            @apply absolute top-1/2 -translate-y-1/2 bg-white bg-opacity-75 hover:bg-opacity-100 p-2 rounded-full shadow-md transition-all duration-300; 
-        }
-        .carousel-arrow:disabled {
-            @apply opacity-30 cursor-not-allowed;
-        }
-        .carousel-arrow-left {
-            @apply left-2 sm:left-4;
-        }
-        .carousel-arrow-right {
-            @apply right-2 sm:right-4;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
-        .gallery-item img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-        }
-
-        .lightbox-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000; 
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        .lightbox-modal.open {
-            opacity: 1;
-            visibility: visible;
-        }
-        .lightbox-content {
-            position: relative;
-            max-width: 90vw;
-            max-height: 90vh;
-        }
-        .lightbox-content img {
-            display: block;
-            max-width: 100%;
-            max-height: 85vh; 
-            border-radius: 0.5rem;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
-        }
-        .lightbox-close, .lightbox-prev, .lightbox-next {
-            position: absolute;
-            background: rgba(30,30,30,0.7);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.5rem;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.2s ease;
-            z-index: 1001;
-        }
-        .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover {
-            background: rgba(0,0,0,0.9);
-        }
-        .lightbox-close {
-            top: 15px;
-            right: 15px;
-        }
-        .lightbox-prev {
-            top: 50%;
-            left: 15px;
-            transform: translateY(-50%);
-        }
-        .lightbox-next {
-            top: 50%;
-            right: 15px;
-            transform: translateY(-50%);
-        }
-
-        .testimonial-card {
-            @apply bg-white p-8 rounded-xl shadow-lg relative custom-font-lato text-gray-700;
-        }
-        .testimonial-card blockquote {
-            @apply text-lg italic mb-4 border-l-4 pl-4; 
-            border-color: #8BC34A; 
-            color: #555; 
-        }
-        .testimonial-author {
-            @apply font-bold text-xl custom-text-primary-green custom-font-roboto-sans mt-6; 
-        }
-        .testimonial-company {
-            @apply text-sm custom-font-lato mt-1; 
-            color: #777; 
-        }
-        .star-rating span {
-            color: #FFC107; 
-            font-size: 1.2rem;
-        }
-
-        /* Hero image grid styling - 1 large top, 2 smaller bottom */
-        .hero-image-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr); 
-            gap: 1rem; 
-            align-items: start; 
-            perspective: 1200px; 
-        }
-        .hero-image-grid div {
-            border-radius: 0.75rem; 
-            box-shadow: 0 8px 20px -4px rgba(0,0,0,0.1), 0 6px 8px -4px rgba(0,0,0,0.04); 
-            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-            width: 100%;
-            object-fit: cover;
-            background-position: center;
-            background-size: cover;
-        }
-         .hero-image-grid div:hover {
-            transform: scale(1.03) !important; 
-            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.2); 
-        }
-
-        .hero-img-large {
-            background-image: url('images/2.jpg');
-            height: 250px;
-            grid-column: 1 / -1; 
-            margin-bottom: 1rem; 
-            transform: rotate(-1.5deg) scale(1); 
-        }
-        .hero-img-small-1 {
-            height: 200px;
-            background-image: url('images/1.jpg');
-            grid-column: 1 / 2; 
-            transform: rotate(3deg) scale(0.9); 
-        } 
-        .hero-img-small-2 {
-            height: 200px;
-            background-image: url('images/3.jpg');
-            grid-column: 2 / 3; 
-            height: 200px;
-            transform: rotate(-2.5deg) scale(0.92); 
-            margin-top: 8%; 
-        } 
-
-
-        /* Abstract Background Elements for About Us */
-        #about-us {
-            position: relative;
-            overflow: hidden; 
-        }
-        #about-us::before { 
-            content: '';
-            position: absolute;
-            top: 5%;
-            left: -10%;
-            width: 250px;
-            height: 250px;
-            background-color: #8BC34A; 
-            border-radius: 50%;
-            opacity: 0.07;
-            z-index: 0; 
-            filter: blur(30px);
-            animation: float 10s ease-in-out infinite alternate;
-        }
-        #about-us::after { 
-            content: '';
-            position: absolute;
-            bottom: -5%;
-            right: -10%;
-            width: 350px;
-            height: 350px;
-            background-color: #4CAF50; 
-            opacity: 0.06;
-            z-index: 0;
-            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); 
-            transform: rotate(25deg);
-            filter: blur(25px);
-            animation: float 12s ease-in-out infinite alternate-reverse;
-        }
-        .abstract-shape-1 { 
-            position: absolute;
-            top: 50%;
-            left: 40%;
-            width: 150px;
-            height: 150px;
-            background-color: #FFC107; 
-            opacity: 0.05;
-            z-index: 0;
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; 
-            transform: translate(-50%, -50%) rotate(-15deg);
-            filter: blur(15px);
-            animation: float 8s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-        .abstract-shape-1 { animation-delay: -2s; } 
-        #about-us::after { animation-delay: -4s; }
-
-
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>projekt+kod: projektuję, koduję i automatyzuję</title>
+  <meta name="description" content="Projektuję i koduję strony, landing page'e i aplikacje webowe oraz automatyzuję procesy w firmach. Projekt, kod i wdrożenie w jednych rękach.">
+  <meta name="theme-color" content="#111210">
+  <link rel="alternate" hreflang="pl" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/unbounded-latin-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
-<body class="custom-bg-light custom-font-roboto-sans custom-text-dark">
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
 
-    <header id="main-nav" role="banner" class="bg-white shadow-md">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20"> 
-                <div class="flex-shrink-0" data-aos="fade-down">
-                    <a href="#hero" class="text-2xl font-bold custom-text-primary-green">pod50</a>
-                </div>
+  <header class="site-head" data-tone="dark">
+    <div class="wrap">
+      <a class="wordmark" href="./" aria-label="projekt+kod, strona główna">projekt<span>+</span>kod</a>
+      <nav class="nav" aria-label="Główna"><a href="#realizacje">Realizacje</a><a href="#automatyzacja">Automatyzacja</a><a href="#uslugi">Usługi</a><a href="#jak-pracuje">Jak pracuję</a><a href="#o-mnie">O mnie</a></nav>
+      <div class="lang" aria-label="Język"><span aria-current="true">PL</span><span aria-hidden="true">/</span><a href="en/" hreflang="en" lang="en">EN</a></div>
+      <a class="btn btn-head head-cta" href="#zapytanie">Zapytanie<svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg></a>
+      <details class="menu">
+        <summary aria-label="Menu">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </summary>
+        <nav class="menu-panel" aria-label="Menu mobilne"><a href="#realizacje">Realizacje</a><a href="#automatyzacja">Automatyzacja</a><a href="#uslugi">Usługi</a><a href="#jak-pracuje">Jak pracuję</a><a href="#o-mnie">O mnie</a><a href="#zapytanie">Wyślij zapytanie</a><a href="en/" hreflang="en" lang="en">English version</a></nav>
+      </details>
+    </div>
+  </header>
 
-                <nav id="desktop-menu-links" role="navigation" aria-label="Main navigation" class="hidden lg:flex space-x-6 items-center">
-                    <a href="#about-us" class="custom-text-dark custom-hover-text-primary-green px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">O Nas</a>
-                    <a href="#products" class="custom-text-dark custom-hover-text-primary-green px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Produkty</a>
-                    <a href="#gallery" class="custom-text-dark custom-hover-text-primary-green px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Galeria</a>
-                    <a href="#testimonials" class="custom-text-dark custom-hover-text-primary-green px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Opinie</a>
-                    <a href="#contact" class="custom-text-dark custom-hover-text-primary-green px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Kontakt</a>
-                </nav>
-
-                <div id="desktop-menu-cta" class="hidden lg:flex items-center">
-                    <a href="#cta" class="custom-bg-accent-yellow custom-text-dark custom-hover-bg-accent-yellow font-semibold px-5 py-2.5 rounded-lg text-sm transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">Oferta</a>
-                </div>
-
-                <div class="lg:hidden flex items-center">
-                    <button id="mobile-menu-button" aria-controls="mobile-menu" aria-expanded="false" class="custom-text-dark custom-hover-text-primary-green focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 p-2 rounded-md">
-                        <span class="sr-only">Otwórz menu główne</span>
-                        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
+  <main id="main">
+    <section class="hero" data-tone="dark" aria-labelledby="hero-title">
+      <div class="hero-in">
+        <div class="hero-text">
+          <h1 id="hero-title"><span class="h1-l h1-l1">Projektuję.</span><span class="h1-l h1-l2">Koduję.</span><span class="h1-l h1-l3">Automatyzuję.</span></h1>
+          <p class="lede">Strony, aplikacje webowe i&nbsp;automatyzacje dla firm. Projekt, kod i&nbsp;wdrożenie w&nbsp;jednych rękach, bez przekazywania pracy między grafikiem, programistą a&nbsp;integratorem.</p>
+          <div class="actions">
+            <a class="btn btn-yellow" href="#zapytanie">Wyślij zapytanie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            <a class="link-line" href="#realizacje">Zobacz realizacje<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+          </div>
         </div>
-
-        <div id="mobile-menu" class="lg:hidden hidden bg-white shadow-lg">
-            <nav role="navigation" aria-label="Mobile navigation" class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#hero" class="block custom-text-dark custom-hover-bg-primary-green custom-hover-text-white px-3 py-2 rounded-md text-base font-medium">Start</a>
-                <a href="#about-us" class="block custom-text-dark custom-hover-bg-primary-green custom-hover-text-white px-3 py-2 rounded-md text-base font-medium">O Nas</a>
-                <a href="#products" class="block custom-text-dark custom-hover-bg-primary-green custom-hover-text-white px-3 py-2 rounded-md text-base font-medium">Produkty</a>
-                <a href="#gallery" class="block custom-text-dark custom-hover-bg-primary-green custom-hover-text-white px-3 py-2 rounded-md text-base font-medium">Galeria</a>
-                <a href="#testimonials" class="block custom-text-dark custom-hover-bg-primary-green custom-hover-text-white px-3 py-2 rounded-md text-base font-medium">Opinie</a>
-                <a href="#contact" class="block custom-text-dark custom-hover-bg-primary-green custom-hover-text-white px-3 py-2 rounded-md text-base font-medium">Kontakt</a>
-                <div class="border-t border-gray-200 mt-3 pt-3">
-                    <a href="#cta" class="block custom-bg-accent-yellow custom-text-dark text-center custom-hover-bg-accent-yellow font-semibold px-3 py-2.5 rounded-lg text-base transition-all duration-300 transform hover:scale-105 shadow-md">Oferta</a>
-                </div>
-            </nav>
+        <div class="hero-vis">
+          <div class="hero-field" aria-hidden="true"><svg class="plus hero-plus" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg></div>
+          <figure class="cmp">
+            <div class="cmp-stage">
+              <img src="assets/img/compare-new.svg" width="1200" height="900" alt="Po: ta sama strona po przeprojektowaniu i przepisaniu.">
+              <div class="cmp-old"><img src="assets/img/compare-old.svg" width="1200" height="900" alt="Przed: stara, przeładowana wersja strony."></div>
+              <span class="cmp-tag cmp-tag-old">Przed</span><span class="cmp-tag cmp-tag-new">Po</span>
+              <span class="cmp-handle" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+              <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Porównaj starą i nową wersję strony">
+            </div>
+            <figcaption><span class="cmp-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Przeciągnij</span><span>Ilustracja poglądowa</span></figcaption>
+          </figure>
         </div>
-    </header>
-
-    <main role="main">
-        <section id="hero" role="region" aria-labelledby="hero-heading" class="bg-white py-20 lg:pt-28 lg:pb-20 flex items-center">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="lg:grid lg:grid-cols-12 lg:items-center lg:gap-8"> 
-                    <div class="lg:col-span-6 xl:col-span-5 mb-12 lg:mb-0" data-aos="fade-up"> 
-                        <div class="hero-image-grid">
-                            <div src="https://placehold.co/600x350/4CAF50/FFFFFF?text=G%C5%82%C3%B3wne+Portfolio" alt="Główne zdjęcie prezentujące portfolio lub kluczowy projekt" class="hero-img-large"></div>
-                            <div class="hero-img-small-1"></div>
-                            <div class="hero-img-small-2"></div>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-6 xl:col-span-7 text-center lg:text-left"> 
-                        <h1 id="hero-heading" class="text-4xl sm:text-5xl md:text-6xl custom-font-hero-heading tracking-tight leading-tight custom-text-dark" data-aos="fade-up" data-aos-delay="100"> 
-                            Wszystko dla Domu, Ogrodu i Budowy!
-                        </h1>
-                        <p class="mt-6 text-lg sm:text-xl max-w-xl mx-auto lg:mx-0 custom-font-lato custom-text-dark opacity-80" data-aos="fade-up" data-aos-delay="200"> 
-                             Od 1995 roku zaopatrujemy Lublin i okolice w najwyższej jakości artykuły metalowe, narzędzia, farby, artykuły hydrauliczne, elektryczne i wiele więcej. Odkryj nasz bogaty asortyment!
-                        </p>
-                        <a href="#contact" class="mt-10 inline-block custom-bg-primary-green custom-text-white hover:bg-opacity-80 font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105" data-aos="fade-up" data-aos-delay="300">
-                            Zobacz nasz asortyment
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about-us" role="region" aria-labelledby="about-us-heading" class="py-16 sm:py-24 bg-white relative">
-            <div class="abstract-shape-1"></div> 
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-12">
-                    <h2 id="about-us-heading" class="text-3xl sm:text-4xl font-bold custom-text-dark" data-aos="fade-up">O Naszej Firmie</h2>
-                    <p class="mt-4 text-lg text-gray-600 custom-font-lato" data-aos="fade-up" data-aos-delay="100">Tradycja, Doświadczenie, Szeroki Wybór.</p>
-                </div>
-                <div class="max-w-3xl mx-auto space-y-6 text-gray-700 custom-font-lato text-left md:text-justify mb-16" data-aos="fade-up" data-aos-delay="200">
-                    <p>
-                        Firma "Pod Pięćdziesiątką" powstała w 1995 roku i od tego czasu nieprzerwanie służy klientom z Lublina i okolic. Jesteśmy dumni z naszej długoletniej tradycji oraz bogatego doświadczenia w branży artykułów metalowych, budowlanych i przemysłowych. Naszym celem jest dostarczanie produktów najwyższej jakości w konkurencyjnych cenach. 
-                    </p>
-                    <p>
-                         W naszej ofercie znajdą Państwo szeroki wachlarz artykułów: od metalowych, przez narzędzia budowlane, artykuły ścierne, farby, kołki rozporowe, tarcze diamentowe, po silikony, piany poliuretanowe, elektrody, artykuły elektryczne, chemiczne i hydrauliczne. Nie zapominamy również o najmłodszych, oferując wybór zabawek. W sezonie letnim poszerzamy asortyment o ziemię, korę, podłoża do kwiatów, nasiona i odżywki.
-                    </p>
-                    <p>
-                        Ofertę kierujemy zarówno do klientów indywidualnych, poszukujących materiałów do drobnych remontów czy prac w ogrodzie, jak i do profesjonalistów, sklepów oraz hurtowni. Zapewniamy fachowe doradztwo i pomoc w wyborze odpowiednich produktów. 
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section id="stats" role="region" aria-labelledby="stats-heading" class="py-16 sm:py-24 custom-gradient-stats"> 
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 id="stats-heading" class="text-3xl sm:text-4xl font-bold custom-text-dark" data-aos="fade-up">Nasze Doświadczenie w Liczbach</h2>
-                    <p class="mt-4 text-lg text-gray-600 custom-font-lato" data-aos="fade-up" data-aos-delay="100">Jesteśmy z Wami od lat, dostarczając najlepsze produkty.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                    <div data-aos="fade-up" data-aos-delay="100">
-                        <div class="text-5xl custom-text-primary-green mb-4" aria-hidden="true">📅</div>
-                        <span class="stat-number text-4xl sm:text-5xl font-bold custom-text-primary-green" data-target="30">0</span>
-                        <p class="mt-2 text-gray-700 custom-font-lato">Lat Doświadczenia (od 1995)</p>
-                    </div>
-                    <div data-aos="fade-up" data-aos-delay="200">
-                        <div class="text-5xl custom-text-primary-green mb-4" aria-hidden="true">📦</div>
-                        <span class="stat-number text-4xl sm:text-5xl font-bold custom-text-primary-green" data-target="10000">0</span>
-                        <p class="mt-2 text-gray-700 custom-font-lato">Produktów w Ofercie</p>
-                    </div>
-                    <div data-aos="fade-up" data-aos-delay="300">
-                        <div class="text-5xl custom-text-primary-green mb-4" aria-hidden="true">😊</div>
-                        <span class="stat-number text-4xl sm:text-5xl font-bold custom-text-primary-green" data-target="95">0</span>
-                        <p class="mt-2 text-gray-700 custom-font-lato">% Zadowolonych Klientów</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="products" role="region" aria-labelledby="products-heading" class="py-16 sm:py-24 bg-white">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 id="products-heading" class="text-3xl sm:text-4xl font-bold custom-text-dark" data-aos="fade-up">Polecane Produkty</h2>
-                    <p class="mt-4 text-lg text-gray-600 custom-font-lato" data-aos="fade-up" data-aos-delay="100">Oferujemy bogaty wybór artykułów dla profesjonalistów i majsterkowiczów.
-                </div>
-
-                <div class="product-carousel-wrapper flex flex-row items-center gap-2" data-aos="fade-up" data-aos-delay="200">
-                    <button id="carousel-prev" class="carousel-arrow carousel-arrow-left custom-text-primary-green z-20" aria-label="Poprzedni Produkt">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-                    </button>
-
-                    <div id="product-carousel-container" role="group" aria-label="Karuzela polecanych produktów" class="carousel-container flex flex-grow overflow-x-auto space-x-4 sm:space-x-6 pb-6 relative z-10">
-                        <div class="carousel-item product-card bg-white rounded-lg shadow-lg p-6 w-72 sm:w-80 md:w-96 flex-shrink-0">
-                            <img src="https://placehold.co/600x400/8BC34A/FFFFFF?text=Produkt+Alfa" alt="Produkt Alfa" class="w-full h-48 object-cover rounded-md mb-4" onerror="this.src='https://placehold.co/600x400/CCCCCC/FFFFFF?text=Brak+Obrazu'">
-                            <h3 class="text-xl font-bold custom-text-primary-green mb-2">Produkt Alfa</h3>
-                            <p class="text-gray-600 custom-font-lato text-sm">Krótki opis produktu Alfa. Podkreślenie kluczowych cech i korzyści dla użytkownika.</p>
-                             <a href="#" class="mt-4 inline-block custom-text-accent-yellow custom-hover-text-accent-yellow font-semibold transition-colors duration-300">Dowiedz się więcej &rarr;</a>
-                        </div>
-                        <div class="carousel-item product-card bg-white rounded-lg shadow-lg p-6 w-72 sm:w-80 md:w-96 flex-shrink-0">
-                            <img src="https://placehold.co/600x400/4CAF50/FFFFFF?text=Produkt+Beta" alt="Produkt Beta" class="w-full h-48 object-cover rounded-md mb-4" onerror="this.src='https://placehold.co/600x400/CCCCCC/FFFFFF?text=Brak+Obrazu'">
-                            <h3 class="text-xl font-bold custom-text-primary-green mb-2">Produkt Beta</h3>
-                            <p class="text-gray-600 custom-font-lato text-sm">Przegląd produktu Beta, skupiający się na jego innowacyjnych aspektach i możliwościach rozwiązywania problemów.</p>
-                            <a href="#" class="mt-4 inline-block custom-text-accent-yellow custom-hover-text-accent-yellow font-semibold transition-colors duration-300">Dowiedz się więcej &rarr;</a>
-                        </div>
-                        <div class="carousel-item product-card bg-white rounded-lg shadow-lg p-6 w-72 sm:w-80 md:w-96 flex-shrink-0">
-                            <img src="https://placehold.co/600x400/8BC34A/333333?text=Produkt+Gamma" alt="Produkt Gamma" class="w-full h-48 object-cover rounded-md mb-4" onerror="this.src='https://placehold.co/600x400/CCCCCC/FFFFFF?text=Brak+Obrazu'">
-                            <h3 class="text-xl font-bold custom-text-primary-green mb-2">Produkt Gamma</h3>
-                            <p class="text-gray-600 custom-font-lato text-sm">Szczegóły dotyczące produktu Gamma, podkreślające jego unikalne propozycje sprzedaży i dopasowanie do rynku.</p>
-                            <a href="#" class="mt-4 inline-block custom-text-accent-yellow custom-hover-text-accent-yellow font-semibold transition-colors duration-300">Dowiedz się więcej &rarr;</a>
-                        </div>
-                        <div class="carousel-item product-card bg-white rounded-lg shadow-lg p-6 w-72 sm:w-80 md:w-96 flex-shrink-0">
-                            <img src="https://placehold.co/600x400/4CAF50/333333?text=Produkt+Delta" alt="Produkt Delta" class="w-full h-48 object-cover rounded-md mb-4" onerror="this.src='https://placehold.co/600x400/CCCCCC/FFFFFF?text=Brak+Obrazu'">
-                            <h3 class="text-xl font-bold custom-text-primary-green mb-2">Produkt Delta</h3>
-                            <p class="text-gray-600 custom-font-lato text-sm">Odkryj produkt Delta, zaprojektowany z myślą o wydajności i skalowalności w nowoczesnych przedsiębiorstwach.</p>
-                            <a href="#" class="mt-4 inline-block custom-text-accent-yellow custom-hover-text-accent-yellow font-semibold transition-colors duration-300">Dowiedz się więcej &rarr;</a>
-                        </div>
-                    </div>
-                    <button id="carousel-next" class="carousel-arrow carousel-arrow-right custom-text-primary-green z-20" aria-label="Następny Produkt">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section id="gallery" role="region" aria-labelledby="gallery-heading" class="py-16 sm:py-24 custom-bg-light">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 id="gallery-heading" class="text-3xl sm:text-4xl font-bold custom-text-dark" data-aos="fade-up">Nasza Galeria</h2>
-                    <p class="mt-4 text-lg text-gray-600 custom-font-lato" data-aos="fade-up" data-aos-delay="100">Zobacz nasz sklep i wybrane produkty.</p>
-                </div>
-                <div class="gallery-grid" data-aos="fade-up" data-aos-delay="200">
-                    <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/4CAF50/FFFFFF?text=Regały+z+Narzędziami" alt="Regały pełne narzędzi w sklepie Pod Pięćdziesiątką" data-lightbox-src="https://placehold.co/1200x800/4CAF50/FFFFFF?text=Regały+z+Narzędziami">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/8BC34A/333333?text=Farby+i+Akcesoria" alt="Szeroki wybór farb i akcesoriów malarskich" data-lightbox-src="https://placehold.co/1200x800/8BC34A/333333?text=Farby+i+Akcesoria">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/4CAF50/FFFFFF?text=Artykuły+Metalowe" alt="Różnorodne artykuły metalowe i śruby" data-lightbox-src="https://placehold.co/1200x800/4CAF50/FFFFFF?text=Artykuły+Metalowe">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/8BC34A/333333?text=Dział+Ogrodniczy" alt="Artykuły ogrodnicze i nasiona" data-lightbox-src="https://placehold.co/1200x800/8BC34A/333333?text=Dział+Ogrodniczy">
-                    </div>
-                     <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/4CAF50/FFFFFF?text=Obsługa+Klienta" alt="Przyjazna obsługa klienta w sklepie" data-lightbox-src="https://placehold.co/1200x800/4CAF50/FFFFFF?text=Obsługa+Klienta">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/8BC34A/333333?text=Wejście+do+Sklepu" alt="Wejście do sklepu Pod Pięćdziesiątką" data-lightbox-src="https://placehold.co/1200x800/8BC34A/333333?text=Wejście+do+Sklepu">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div id="lightboxModal" class="lightbox-modal">
-            <div class="lightbox-content">
-                <button id="lightboxClose" class="lightbox-close" aria-label="Zamknij">&times;</button>
-                <button id="lightboxPrev" class="lightbox-prev" aria-label="Poprzednie zdjęcie">&#10094;</button>
-                <img id="lightboxImage" src="" alt="Powiększone zdjęcie z galerii">
-                <button id="lightboxNext" class="lightbox-next" aria-label="Następne zdjęcie">&#10095;</button>
-            </div>
+      </div>
+    </section>
+    <section class="work" id="realizacje" data-tone="light" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="work-head">
+          <h2 id="work-title">Realizacje</h2>
+          <p>Projekty dla klientów, od problemu do działającego rozwiązania.</p>
         </div>
-
-        <section id="testimonials" role="region" aria-labelledby="testimonials-heading" class="py-16 sm:py-24 bg-white">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 id="testimonials-heading" class="text-3xl sm:text-4xl font-bold custom-text-dark" data-aos="fade-up">Opinie Naszych Klientów</h2>
-                    <p class="mt-4 text-lg text-gray-600 custom-font-lato" data-aos="fade-up" data-aos-delay="100">Co mówią o nas Ci, którzy nam zaufali.</p>
-                </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
-                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
-                        <blockquote class="mb-4">"Świetnie zaopatrzony sklep, zawsze znajduję to, czego potrzebuję. Profesjonalna obsługa i dobre ceny!"</blockquote>
-                        <p class="testimonial-author">Jan K., Lublin</p>
-                        <p class="testimonial-company">Zadowolony Klient</p>
-                    </div>
-                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
-                        <blockquote class="mb-4">"Duży wybór i konkurencyjne ceny. Regularnie robię tu zakupy do mojego warsztatu. Obsługa zawsze pomocna."</blockquote>
-                        <p class="testimonial-author">Ewa S.</p>
-                        <p class="testimonial-company">Majsterkowicz</p>
-                    </div>
-                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
-                        <blockquote class="mb-4">"Polecam! Miła atmosfera i fachowe doradztwo. Wracam tu od lat po artykuły do domu i ogrodu."</blockquote>
-                        <p class="testimonial-author">Marek P.</p>
-                        <p class="testimonial-company">Stary Klient</p>
-                    </div>
-                </div>
+        <div class="wl">
+          <ol class="wl-list">
+            <li class="wl-item" data-i="1">
+              <a href="realizacje/przepisanie-wordpress.html">
+                <span class="wl-n" aria-hidden="true">01</span>
+                <span class="wl-title">Przepisanie aplikacji na WordPressie</span>
+                <span class="wl-desc">Wolna i&nbsp;zawodna aplikacja przepisana od nowa, żeby działała szybciej i&nbsp;pewniej dla każdego, kto z&nbsp;niej korzysta.</span>
+                <span class="wl-tags">WordPress · Wydajność · Przebudowa kodu</span>
+                <span class="wl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+                <span class="wl-thumb" aria-hidden="true"><span class="mk-win"><span class="mk-bar"><i></i><i></i><b>twojafirma.pl</b></span><img src="assets/img/work-wordpress.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span></span>
+              </a>
+            </li>
+            <li class="wl-item" data-i="2">
+              <a href="realizacje/aplikacja-treningowa.html">
+                <span class="wl-n" aria-hidden="true">02</span>
+                <span class="wl-title">Aplikacja do zarządzania treningami</span>
+                <span class="wl-desc">Aplikacja webowa, w&nbsp;której trener zarządza treningami swoich podopiecznych w&nbsp;jednym miejscu.</span>
+                <span class="wl-tags">Aplikacja webowa · Projekt UX/UI · Kod</span>
+                <span class="wl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+                <span class="wl-thumb" aria-hidden="true"><span class="mk-win"><span class="mk-bar"><i></i><i></i><b>panel.trenera.app</b></span><img src="assets/img/work-trainer.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span></span>
+              </a>
+            </li>
+          </ol>
+          <figure class="wl-stage" aria-hidden="true">
+            <div class="wl-pv" data-i="1">
+              <div class="mk-win"><span class="mk-bar"><i></i><i></i><b>twojafirma.pl</b></span><img src="assets/img/work-wordpress.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div>
+              <div class="mk-zoom" style="background-image:url('assets/img/work-wordpress.svg')"></div>
+              <svg class="plus mk-plus" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>
             </div>
-        </section>
-
-
-        <section id="cta" role="region" aria-labelledby="cta-heading" class="py-16 sm:py-20 custom-bg-secondary-green custom-text-white">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 id="cta-heading" class="text-3xl sm:text-4xl font-bold mb-4 custom-text-white" data-aos="fade-up">Masz Pytania lub Szukasz Konkretnego Produktu?</h2>
-                <p class="text-lg sm:text-xl mb-8 max-w-2xl mx-auto custom-font-lato custom-text-white" data-aos="fade-up" data-aos-delay="100">
-                    Odwiedź nas lub skontaktuj się – chętnie pomożemy!
-                </p>
-                <a href="#contact" class="cta-button custom-bg-accent-yellow custom-text-dark hover:bg-yellow-400 font-bold py-4 px-10 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl" data-aos="fade-up" data-aos-delay="200">
-                    Skontaktuj Się z Nami
-                </a>
+            <div class="wl-pv" data-i="2">
+              <div class="mk-win"><span class="mk-bar"><i></i><i></i><b>panel.trenera.app</b></span><img src="assets/img/work-trainer.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div>
+              <div class="mk-zoom" style="background-image:url('assets/img/work-trainer.svg')"></div>
+              <svg class="plus mk-plus" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>
             </div>
-        </section>
-
-        <section id="contact" role="region" aria-labelledby="contact-heading" class="py-16 sm:py-24 bg-white">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold custom-text-dark" data-aos="fade-up">Skontaktuj Się z Nami</h2>
-                    <p class="mt-4 text-lg text-gray-600 custom-font-lato" data-aos="fade-up" data-aos-delay="100">Zapraszamy do naszego sklepu lub kontaktu telefonicznego i mailowego.</p>
-                </div>
-                <div class="grid md:grid-cols-2 gap-10 items-start">
-                    <div class="space-y-6 text-gray-700 custom-font-lato" data-aos="fade-up" data-aos-delay="200">
-                        <div>
-                            <h3 class="text-xl font-semibold custom-text-primary-green mb-2">Adres Sklepu</h3>
-                            <p>ul. Zbożowa 50<br>20-827 Lublin</p>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-semibold custom-text-primary-green mb-2">Telefony Kontaktowe</h3>
-                            <p>tel: 81 746 63 75</p>
-                            <p>kom: 518 977 182, 507 493 453</p>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-semibold custom-text-primary-green mb-2">Adres E-mail</h3>
-                            <p><a href="mailto:pod50@wp.pl" class="custom-hover-text-accent-yellow transition-colors duration-300">pod50@wp.pl</a></p>
-                        </div>
-                         <div>
-                            <h3 class="text-xl font-semibold custom-text-primary-green mb-2">Godziny Otwarcia</h3>
-                            <p>Poniedziałek - Piątek: 7:00 - 20:00</p>
-                            <p>Sobota: 9:00 - 16:00</p>
-                        </div>
-                    </div>
-                    <div data-aos="fade-up" data-aos-delay="300">
-                        <h3 class="text-xl font-semibold custom-text-primary-green mb-4 md:text-left text-center">Znajdź Nas na Mapie</h3>
-                        <div id="map-placeholder" class="w-full h-72 sm:h-96 bg-gray-200 rounded-lg shadow-md flex items-center justify-center text-gray-500" role="application" aria-label="Miejsce na mapę">
-                            Obszar Mapy (Wymagana Integracja Mapy Google)
-                        </div>
-                         <p class="mt-4 text-sm text-gray-500 custom-font-lato md:text-left text-center">
-                            Zapraszamy do odwiedzenia nas osobiście!
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer role="contentinfo" class="custom-bg-dark custom-text-light py-10">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="mb-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-                 <a href="#hero" class="text-xl font-bold custom-text-primary-green">pod50</a>
-            </div>
-            <nav role="navigation" aria-label="Footer navigation" class="space-x-6 mb-4 custom-font-lato" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-delay="100">
-                <a href="#about-us" class="custom-hover-text-secondary-green transition-colors duration-300">O Nas</a>
-                <a href="#stats" class="custom-hover-text-secondary-green transition-colors duration-300">Osiągnięcia</a>
-                <a href="#brands" class="custom-hover-text-secondary-green transition-colors duration-300">Asortyment</a>
-                <a href="#gallery" class="custom-hover-text-secondary-green transition-colors duration-300">Galeria</a>
-                <a href="#testimonials" class="custom-hover-text-secondary-green transition-colors duration-300">Opinie</a>
-                <a href="#contact" class="custom-hover-text-secondary-green transition-colors duration-300">Kontakt</a>
-                <a href="#" class="custom-hover-text-secondary-green transition-colors duration-300">Polityka Prywatności</a>
-            </nav>
-            <p class="text-sm text-gray-400 custom-font-lato" data-aos="fade-up" data-aos-anchor-placement="top-bottom" data-aos-delay="200">&copy; <span id="currentYear"></span> Pod Pięćdziesiątką. Wszelkie prawa zastrzeżone.</p>
+          </figure>
         </div>
-    </footer>
+        <p class="work-cap">Ilustracje poglądowe, nie zrzuty ekranu projektów klientów.</p>
+        <div class="work-cta">
+          <svg class="plus work-cta-plus" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>
+          <p class="work-cta-h">Twój projekt może być następny.</p>
+          <p class="work-cta-p">Strona, przebudowa, aplikacja albo automatyzacja: opisz, czego potrzebujesz.</p>
+          <a class="btn btn-ink" href="#zapytanie">Opowiedz o projekcie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="auto" id="automatyzacja" data-tone="petrol" aria-labelledby="auto-title"
+      data-labels='{"run": "Uruchom symulację", "again": "Uruchom ponownie", "idle": "Gotowe do uruchomienia", "running": "Symulacja trwa…", "done": "Zakończono: {n} kroków, wszystkie wykonane"}'>
+      <div class="wrap">
+        <div class="auto-head">
+          <h2 id="auto-title">Automatyzacja i&nbsp;integracje</h2>
+          <div class="auto-intro">
+            <p class="auto-lede">Powtarzalna praca robi się sama. Zapytania, zamówienia, faktury i&nbsp;raporty przechodzą między stroną, CRM, pocztą i&nbsp;arkuszami bez ręcznego przepisywania.</p>
+            <p>Wybierz scenariusz i&nbsp;uruchom go. Tak wygląda przepływ, który mogę zbudować dla Twojej firmy: od zdarzenia, przez obróbkę danych, po konkretne akcje.</p>
+          </div>
+        </div>
+        <div class="auto-demo">
+          <div class="auto-bar">
+            <div class="auto-tabs" role="tablist" aria-label="Przykładowe scenariusze automatyzacji"><button class="auto-tab" type="button" role="tab" id="tab-zapytania" aria-controls="panel-zapytania" aria-selected="true"><span class="auto-tab-n">1</span>Zapytania klientów</button><button class="auto-tab" type="button" role="tab" id="tab-zamowienia" aria-controls="panel-zamowienia" aria-selected="false" tabindex="-1"><span class="auto-tab-n">2</span>Zamówienia</button><button class="auto-tab" type="button" role="tab" id="tab-faktury" aria-controls="panel-faktury" aria-selected="false" tabindex="-1"><span class="auto-tab-n">3</span>Fakturowanie</button><button class="auto-tab" type="button" role="tab" id="tab-raporty" aria-controls="panel-raporty" aria-selected="false" tabindex="-1"><span class="auto-tab-n">4</span>Raporty</button></div>
+            <div class="auto-ctl">
+              <button class="btn btn-yellow auto-run" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Uruchom symulację</span></button>
+              <p class="auto-status" role="status" aria-live="polite"><span class="auto-dot" aria-hidden="true"></span><span class="auto-status-t">Gotowe do uruchomienia</span></p>
+            </div>
+          </div>
+        <div class="auto-panel" role="tabpanel" id="panel-zapytania" aria-labelledby="tab-zapytania">
+          <figure class="auto-fig">
+            <svg class="flow flow-h" viewBox="0 0 1000 440" role="img" aria-labelledby="flow-cap-zapytania"><path class="fl-wire" data-from="0" d="M204 220 L262 220"/><path class="fl-wire" data-from="1" d="M458 220 L516 220"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 84 790 84"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 220 790 220"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 356 790 356"/><g class="fn" data-step="0" data-i="0"><rect class="fn-box" x="8" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="24" y="201">Wyzwalacz</text><text class="fn-t" x="24" y="226">Nowe zapytanie</text><text class="fn-s" x="24" y="246">formularz na stronie</text><g class="fn-mark" transform="translate(174 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="1" data-i="1"><rect class="fn-box" x="262" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="278" y="201">Filtr</text><text class="fn-t" x="278" y="226">Odsiej spam</text><text class="fn-s" x="278" y="246">boty i puste wiadomości</text><g class="fn-mark" transform="translate(428 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="2" data-i="2"><rect class="fn-box" x="516" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="532" y="201">Przetwarzanie</text><text class="fn-t" x="532" y="226">Uzupełnij dane</text><text class="fn-s" x="532" y="246">firma, źródło, budżet</text><g class="fn-mark" transform="translate(682 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="3"><rect class="fn-box" x="790" y="40" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="65">Akcja</text><text class="fn-t" x="806" y="90">Dodaj do CRM</text><text class="fn-s" x="806" y="110">nowy kontakt</text><g class="fn-mark" transform="translate(962 54)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="4"><rect class="fn-box" x="790" y="176" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="201">Akcja</text><text class="fn-t" x="806" y="226">Odpowiedz klientowi</text><text class="fn-s" x="806" y="246">e-mail z potwierdzeniem</text><g class="fn-mark" transform="translate(962 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="5"><rect class="fn-box" x="790" y="312" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="337">Akcja</text><text class="fn-t" x="806" y="362">Powiadom zespół</text><text class="fn-s" x="806" y="382">wiadomość na czacie</text><g class="fn-mark" transform="translate(962 326)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><circle class="fl-port" cx="204" cy="220" r="4.5"/><circle class="fl-port" cx="262" cy="220" r="4.5"/><circle class="fl-port" cx="458" cy="220" r="4.5"/><circle class="fl-port" cx="516" cy="220" r="4.5"/><circle class="fl-port" cx="790" cy="84" r="4.5"/><circle class="fl-port" cx="790" cy="220" r="4.5"/><circle class="fl-port" cx="790" cy="356" r="4.5"/><circle class="fl-port" cx="712" cy="220" r="4.5"/></svg><svg class="flow flow-v" viewBox="0 0 340 720" role="img" aria-labelledby="flow-cap-zapytania"><path class="fl-wire" data-from="0" d="M170 92 L170 132"/><path class="fl-wire" data-from="1" d="M170 216 L170 256"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 442 L48 442"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 546 L48 546"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 650 L48 650"/><g class="fn" data-step="0" data-i="0"><rect class="fn-box" x="20" y="8" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="33">Wyzwalacz</text><text class="fn-t" x="36" y="58">Nowe zapytanie</text><text class="fn-s" x="36" y="78">formularz na stronie</text><g class="fn-mark" transform="translate(290 22)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="1" data-i="1"><rect class="fn-box" x="20" y="132" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="157">Filtr</text><text class="fn-t" x="36" y="182">Odsiej spam</text><text class="fn-s" x="36" y="202">boty i puste wiadomości</text><g class="fn-mark" transform="translate(290 146)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="2" data-i="2"><rect class="fn-box" x="20" y="256" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="281">Przetwarzanie</text><text class="fn-t" x="36" y="306">Uzupełnij dane</text><text class="fn-s" x="36" y="326">firma, źródło, budżet</text><g class="fn-mark" transform="translate(290 270)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="3"><rect class="fn-box" x="48" y="400" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="425">Akcja</text><text class="fn-t" x="64" y="450">Dodaj do CRM</text><text class="fn-s" x="64" y="470">nowy kontakt</text><g class="fn-mark" transform="translate(290 414)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="4"><rect class="fn-box" x="48" y="504" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="529">Akcja</text><text class="fn-t" x="64" y="554">Odpowiedz klientowi</text><text class="fn-s" x="64" y="574">e-mail z potwierdzeniem</text><g class="fn-mark" transform="translate(290 518)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="5"><rect class="fn-box" x="48" y="608" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="633">Akcja</text><text class="fn-t" x="64" y="658">Powiadom zespół</text><text class="fn-s" x="64" y="678">wiadomość na czacie</text><g class="fn-mark" transform="translate(290 622)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><circle class="fl-port" cx="170" cy="92" r="4.5"/><circle class="fl-port" cx="170" cy="132" r="4.5"/><circle class="fl-port" cx="170" cy="216" r="4.5"/><circle class="fl-port" cx="170" cy="256" r="4.5"/><circle class="fl-port" cx="48" cy="442" r="4.5"/><circle class="fl-port" cx="48" cy="546" r="4.5"/><circle class="fl-port" cx="48" cy="650" r="4.5"/><circle class="fl-port" cx="170" cy="340" r="4.5"/></svg>
+            <figcaption id="flow-cap-zapytania" class="sr-only">Zapytania klientów: Nowe zapytanie → Odsiej spam → Uzupełnij dane → Dodaj do CRM, Odpowiedz klientowi, Powiadom zespół.</figcaption>
+          </figure>
+          <div class="auto-console">
+            <p class="auto-log-h">Dziennik wykonania</p>
+            <ol class="auto-log"><li data-i="0"><span class="lg-t">+0.0 s</span><span class="lg-a">Nowe zapytanie</span><span class="lg-ok">OK</span></li><li data-i="1"><span class="lg-t">+0.0 s</span><span class="lg-a">Odsiej spam</span><span class="lg-ok">OK</span></li><li data-i="2"><span class="lg-t">+0.0 s</span><span class="lg-a">Uzupełnij dane</span><span class="lg-ok">OK</span></li><li data-i="3"><span class="lg-t">+0.0 s</span><span class="lg-a">Dodaj do CRM</span><span class="lg-ok">OK</span></li><li data-i="4"><span class="lg-t">+0.0 s</span><span class="lg-a">Odpowiedz klientowi</span><span class="lg-ok">OK</span></li><li data-i="5"><span class="lg-t">+0.0 s</span><span class="lg-a">Powiadom zespół</span><span class="lg-ok">OK</span></li></ol>
+          </div>
+        </div>
+        <div class="auto-panel" role="tabpanel" id="panel-zamowienia" aria-labelledby="tab-zamowienia" hidden>
+          <figure class="auto-fig">
+            <svg class="flow flow-h" viewBox="0 0 1000 440" role="img" aria-labelledby="flow-cap-zamowienia"><path class="fl-wire" data-from="0" d="M204 220 L262 220"/><path class="fl-wire" data-from="1" d="M458 220 L516 220"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 84 790 84"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 220 790 220"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 356 790 356"/><g class="fn" data-step="0" data-i="0"><rect class="fn-box" x="8" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="24" y="201">Wyzwalacz</text><text class="fn-t" x="24" y="226">Nowe zamówienie</text><text class="fn-s" x="24" y="246">sklep internetowy</text><g class="fn-mark" transform="translate(174 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="1" data-i="1"><rect class="fn-box" x="262" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="278" y="201">Warunek</text><text class="fn-t" x="278" y="226">Sprawdź płatność</text><text class="fn-s" x="278" y="246">tylko opłacone</text><g class="fn-mark" transform="translate(428 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="2" data-i="2"><rect class="fn-box" x="516" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="532" y="201">Przetwarzanie</text><text class="fn-t" x="532" y="226">Rozdziel pozycje</text><text class="fn-s" x="532" y="246">magazyn i wysyłka</text><g class="fn-mark" transform="translate(682 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="3"><rect class="fn-box" x="790" y="40" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="65">Akcja</text><text class="fn-t" x="806" y="90">Zarezerwuj towar</text><text class="fn-s" x="806" y="110">stan magazynu</text><g class="fn-mark" transform="translate(962 54)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="4"><rect class="fn-box" x="790" y="176" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="201">Akcja</text><text class="fn-t" x="806" y="226">Utwórz przesyłkę</text><text class="fn-s" x="806" y="246">etykieta kuriera</text><g class="fn-mark" transform="translate(962 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="5"><rect class="fn-box" x="790" y="312" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="337">Akcja</text><text class="fn-t" x="806" y="362">Wyślij status</text><text class="fn-s" x="806" y="382">e-mail do klienta</text><g class="fn-mark" transform="translate(962 326)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><circle class="fl-port" cx="204" cy="220" r="4.5"/><circle class="fl-port" cx="262" cy="220" r="4.5"/><circle class="fl-port" cx="458" cy="220" r="4.5"/><circle class="fl-port" cx="516" cy="220" r="4.5"/><circle class="fl-port" cx="790" cy="84" r="4.5"/><circle class="fl-port" cx="790" cy="220" r="4.5"/><circle class="fl-port" cx="790" cy="356" r="4.5"/><circle class="fl-port" cx="712" cy="220" r="4.5"/></svg><svg class="flow flow-v" viewBox="0 0 340 720" role="img" aria-labelledby="flow-cap-zamowienia"><path class="fl-wire" data-from="0" d="M170 92 L170 132"/><path class="fl-wire" data-from="1" d="M170 216 L170 256"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 442 L48 442"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 546 L48 546"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 650 L48 650"/><g class="fn" data-step="0" data-i="0"><rect class="fn-box" x="20" y="8" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="33">Wyzwalacz</text><text class="fn-t" x="36" y="58">Nowe zamówienie</text><text class="fn-s" x="36" y="78">sklep internetowy</text><g class="fn-mark" transform="translate(290 22)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="1" data-i="1"><rect class="fn-box" x="20" y="132" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="157">Warunek</text><text class="fn-t" x="36" y="182">Sprawdź płatność</text><text class="fn-s" x="36" y="202">tylko opłacone</text><g class="fn-mark" transform="translate(290 146)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="2" data-i="2"><rect class="fn-box" x="20" y="256" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="281">Przetwarzanie</text><text class="fn-t" x="36" y="306">Rozdziel pozycje</text><text class="fn-s" x="36" y="326">magazyn i wysyłka</text><g class="fn-mark" transform="translate(290 270)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="3"><rect class="fn-box" x="48" y="400" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="425">Akcja</text><text class="fn-t" x="64" y="450">Zarezerwuj towar</text><text class="fn-s" x="64" y="470">stan magazynu</text><g class="fn-mark" transform="translate(290 414)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="4"><rect class="fn-box" x="48" y="504" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="529">Akcja</text><text class="fn-t" x="64" y="554">Utwórz przesyłkę</text><text class="fn-s" x="64" y="574">etykieta kuriera</text><g class="fn-mark" transform="translate(290 518)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="5"><rect class="fn-box" x="48" y="608" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="633">Akcja</text><text class="fn-t" x="64" y="658">Wyślij status</text><text class="fn-s" x="64" y="678">e-mail do klienta</text><g class="fn-mark" transform="translate(290 622)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><circle class="fl-port" cx="170" cy="92" r="4.5"/><circle class="fl-port" cx="170" cy="132" r="4.5"/><circle class="fl-port" cx="170" cy="216" r="4.5"/><circle class="fl-port" cx="170" cy="256" r="4.5"/><circle class="fl-port" cx="48" cy="442" r="4.5"/><circle class="fl-port" cx="48" cy="546" r="4.5"/><circle class="fl-port" cx="48" cy="650" r="4.5"/><circle class="fl-port" cx="170" cy="340" r="4.5"/></svg>
+            <figcaption id="flow-cap-zamowienia" class="sr-only">Zamówienia: Nowe zamówienie → Sprawdź płatność → Rozdziel pozycje → Zarezerwuj towar, Utwórz przesyłkę, Wyślij status.</figcaption>
+          </figure>
+          <div class="auto-console">
+            <p class="auto-log-h">Dziennik wykonania</p>
+            <ol class="auto-log"><li data-i="0"><span class="lg-t">+0.0 s</span><span class="lg-a">Nowe zamówienie</span><span class="lg-ok">OK</span></li><li data-i="1"><span class="lg-t">+0.0 s</span><span class="lg-a">Sprawdź płatność</span><span class="lg-ok">OK</span></li><li data-i="2"><span class="lg-t">+0.0 s</span><span class="lg-a">Rozdziel pozycje</span><span class="lg-ok">OK</span></li><li data-i="3"><span class="lg-t">+0.0 s</span><span class="lg-a">Zarezerwuj towar</span><span class="lg-ok">OK</span></li><li data-i="4"><span class="lg-t">+0.0 s</span><span class="lg-a">Utwórz przesyłkę</span><span class="lg-ok">OK</span></li><li data-i="5"><span class="lg-t">+0.0 s</span><span class="lg-a">Wyślij status</span><span class="lg-ok">OK</span></li></ol>
+          </div>
+        </div>
+        <div class="auto-panel" role="tabpanel" id="panel-faktury" aria-labelledby="tab-faktury" hidden>
+          <figure class="auto-fig">
+            <svg class="flow flow-h" viewBox="0 0 1000 440" role="img" aria-labelledby="flow-cap-faktury"><path class="fl-wire" data-from="0" d="M204 220 L262 220"/><path class="fl-wire" data-from="1" d="M458 220 L516 220"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 84 790 84"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 220 790 220"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 356 790 356"/><g class="fn" data-step="0" data-i="0"><rect class="fn-box" x="8" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="24" y="201">Wyzwalacz</text><text class="fn-t" x="24" y="226">Płatność przyjęta</text><text class="fn-s" x="24" y="246">bramka płatności</text><g class="fn-mark" transform="translate(174 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="1" data-i="1"><rect class="fn-box" x="262" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="278" y="201">Przetwarzanie</text><text class="fn-t" x="278" y="226">Zbierz dane</text><text class="fn-s" x="278" y="246">NIP, adres, pozycje</text><g class="fn-mark" transform="translate(428 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="2" data-i="2"><rect class="fn-box" x="516" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="532" y="201">Przetwarzanie</text><text class="fn-t" x="532" y="226">Wystaw fakturę</text><text class="fn-s" x="532" y="246">program księgowy</text><g class="fn-mark" transform="translate(682 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="3"><rect class="fn-box" x="790" y="40" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="65">Akcja</text><text class="fn-t" x="806" y="90">Wyślij fakturę</text><text class="fn-s" x="806" y="110">e-mail z PDF</text><g class="fn-mark" transform="translate(962 54)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="4"><rect class="fn-box" x="790" y="176" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="201">Akcja</text><text class="fn-t" x="806" y="226">Zaksięguj</text><text class="fn-s" x="806" y="246">ewidencja sprzedaży</text><g class="fn-mark" transform="translate(962 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="5"><rect class="fn-box" x="790" y="312" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="337">Akcja</text><text class="fn-t" x="806" y="362">Zarchiwizuj</text><text class="fn-s" x="806" y="382">folder na dysku</text><g class="fn-mark" transform="translate(962 326)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><circle class="fl-port" cx="204" cy="220" r="4.5"/><circle class="fl-port" cx="262" cy="220" r="4.5"/><circle class="fl-port" cx="458" cy="220" r="4.5"/><circle class="fl-port" cx="516" cy="220" r="4.5"/><circle class="fl-port" cx="790" cy="84" r="4.5"/><circle class="fl-port" cx="790" cy="220" r="4.5"/><circle class="fl-port" cx="790" cy="356" r="4.5"/><circle class="fl-port" cx="712" cy="220" r="4.5"/></svg><svg class="flow flow-v" viewBox="0 0 340 720" role="img" aria-labelledby="flow-cap-faktury"><path class="fl-wire" data-from="0" d="M170 92 L170 132"/><path class="fl-wire" data-from="1" d="M170 216 L170 256"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 442 L48 442"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 546 L48 546"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 650 L48 650"/><g class="fn" data-step="0" data-i="0"><rect class="fn-box" x="20" y="8" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="33">Wyzwalacz</text><text class="fn-t" x="36" y="58">Płatność przyjęta</text><text class="fn-s" x="36" y="78">bramka płatności</text><g class="fn-mark" transform="translate(290 22)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="1" data-i="1"><rect class="fn-box" x="20" y="132" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="157">Przetwarzanie</text><text class="fn-t" x="36" y="182">Zbierz dane</text><text class="fn-s" x="36" y="202">NIP, adres, pozycje</text><g class="fn-mark" transform="translate(290 146)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="2" data-i="2"><rect class="fn-box" x="20" y="256" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="281">Przetwarzanie</text><text class="fn-t" x="36" y="306">Wystaw fakturę</text><text class="fn-s" x="36" y="326">program księgowy</text><g class="fn-mark" transform="translate(290 270)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="3"><rect class="fn-box" x="48" y="400" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="425">Akcja</text><text class="fn-t" x="64" y="450">Wyślij fakturę</text><text class="fn-s" x="64" y="470">e-mail z PDF</text><g class="fn-mark" transform="translate(290 414)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="4"><rect class="fn-box" x="48" y="504" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="529">Akcja</text><text class="fn-t" x="64" y="554">Zaksięguj</text><text class="fn-s" x="64" y="574">ewidencja sprzedaży</text><g class="fn-mark" transform="translate(290 518)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="5"><rect class="fn-box" x="48" y="608" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="633">Akcja</text><text class="fn-t" x="64" y="658">Zarchiwizuj</text><text class="fn-s" x="64" y="678">folder na dysku</text><g class="fn-mark" transform="translate(290 622)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><circle class="fl-port" cx="170" cy="92" r="4.5"/><circle class="fl-port" cx="170" cy="132" r="4.5"/><circle class="fl-port" cx="170" cy="216" r="4.5"/><circle class="fl-port" cx="170" cy="256" r="4.5"/><circle class="fl-port" cx="48" cy="442" r="4.5"/><circle class="fl-port" cx="48" cy="546" r="4.5"/><circle class="fl-port" cx="48" cy="650" r="4.5"/><circle class="fl-port" cx="170" cy="340" r="4.5"/></svg>
+            <figcaption id="flow-cap-faktury" class="sr-only">Fakturowanie: Płatność przyjęta → Zbierz dane → Wystaw fakturę → Wyślij fakturę, Zaksięguj, Zarchiwizuj.</figcaption>
+          </figure>
+          <div class="auto-console">
+            <p class="auto-log-h">Dziennik wykonania</p>
+            <ol class="auto-log"><li data-i="0"><span class="lg-t">+0.0 s</span><span class="lg-a">Płatność przyjęta</span><span class="lg-ok">OK</span></li><li data-i="1"><span class="lg-t">+0.0 s</span><span class="lg-a">Zbierz dane</span><span class="lg-ok">OK</span></li><li data-i="2"><span class="lg-t">+0.0 s</span><span class="lg-a">Wystaw fakturę</span><span class="lg-ok">OK</span></li><li data-i="3"><span class="lg-t">+0.0 s</span><span class="lg-a">Wyślij fakturę</span><span class="lg-ok">OK</span></li><li data-i="4"><span class="lg-t">+0.0 s</span><span class="lg-a">Zaksięguj</span><span class="lg-ok">OK</span></li><li data-i="5"><span class="lg-t">+0.0 s</span><span class="lg-a">Zarchiwizuj</span><span class="lg-ok">OK</span></li></ol>
+          </div>
+        </div>
+        <div class="auto-panel" role="tabpanel" id="panel-raporty" aria-labelledby="tab-raporty" hidden>
+          <figure class="auto-fig">
+            <svg class="flow flow-h" viewBox="0 0 1000 440" role="img" aria-labelledby="flow-cap-raporty"><path class="fl-wire" data-from="0" d="M204 220 L262 220"/><path class="fl-wire" data-from="1" d="M458 220 L516 220"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 84 790 84"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 220 790 220"/><path class="fl-wire" data-from="2" d="M712 220 C752 220 752 356 790 356"/><g class="fn" data-step="0" data-i="0"><rect class="fn-box" x="8" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="24" y="201">Harmonogram</text><text class="fn-t" x="24" y="226">Poniedziałek, 8:00</text><text class="fn-s" x="24" y="246">co tydzień</text><g class="fn-mark" transform="translate(174 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="1" data-i="1"><rect class="fn-box" x="262" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="278" y="201">Przetwarzanie</text><text class="fn-t" x="278" y="226">Pobierz dane</text><text class="fn-s" x="278" y="246">sprzedaż, ruch, CRM</text><g class="fn-mark" transform="translate(428 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="2" data-i="2"><rect class="fn-box" x="516" y="176" width="196" height="88" rx="2"/><text class="fn-k" x="532" y="201">Przetwarzanie</text><text class="fn-t" x="532" y="226">Policz wskaźniki</text><text class="fn-s" x="532" y="246">tydzień do tygodnia</text><g class="fn-mark" transform="translate(682 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="3"><rect class="fn-box" x="790" y="40" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="65">Akcja</text><text class="fn-t" x="806" y="90">Utwórz raport</text><text class="fn-s" x="806" y="110">PDF i arkusz</text><g class="fn-mark" transform="translate(962 54)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="4"><rect class="fn-box" x="790" y="176" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="201">Akcja</text><text class="fn-t" x="806" y="226">Wyślij do zespołu</text><text class="fn-s" x="806" y="246">e-mail</text><g class="fn-mark" transform="translate(962 190)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="5"><rect class="fn-box" x="790" y="312" width="202" height="88" rx="2"/><text class="fn-k" x="806" y="337">Akcja</text><text class="fn-t" x="806" y="362">Opublikuj na czacie</text><text class="fn-s" x="806" y="382">kanał firmy</text><g class="fn-mark" transform="translate(962 326)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><circle class="fl-port" cx="204" cy="220" r="4.5"/><circle class="fl-port" cx="262" cy="220" r="4.5"/><circle class="fl-port" cx="458" cy="220" r="4.5"/><circle class="fl-port" cx="516" cy="220" r="4.5"/><circle class="fl-port" cx="790" cy="84" r="4.5"/><circle class="fl-port" cx="790" cy="220" r="4.5"/><circle class="fl-port" cx="790" cy="356" r="4.5"/><circle class="fl-port" cx="712" cy="220" r="4.5"/></svg><svg class="flow flow-v" viewBox="0 0 340 720" role="img" aria-labelledby="flow-cap-raporty"><path class="fl-wire" data-from="0" d="M170 92 L170 132"/><path class="fl-wire" data-from="1" d="M170 216 L170 256"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 442 L48 442"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 546 L48 546"/><path class="fl-wire" data-from="2" d="M170 340 L170 364 L24 364 L24 650 L48 650"/><g class="fn" data-step="0" data-i="0"><rect class="fn-box" x="20" y="8" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="33">Harmonogram</text><text class="fn-t" x="36" y="58">Poniedziałek, 8:00</text><text class="fn-s" x="36" y="78">co tydzień</text><g class="fn-mark" transform="translate(290 22)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="1" data-i="1"><rect class="fn-box" x="20" y="132" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="157">Przetwarzanie</text><text class="fn-t" x="36" y="182">Pobierz dane</text><text class="fn-s" x="36" y="202">sprzedaż, ruch, CRM</text><g class="fn-mark" transform="translate(290 146)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="2" data-i="2"><rect class="fn-box" x="20" y="256" width="300" height="84" rx="2"/><text class="fn-k" x="36" y="281">Przetwarzanie</text><text class="fn-t" x="36" y="306">Policz wskaźniki</text><text class="fn-s" x="36" y="326">tydzień do tygodnia</text><g class="fn-mark" transform="translate(290 270)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="3"><rect class="fn-box" x="48" y="400" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="425">Akcja</text><text class="fn-t" x="64" y="450">Utwórz raport</text><text class="fn-s" x="64" y="470">PDF i arkusz</text><g class="fn-mark" transform="translate(290 414)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="4"><rect class="fn-box" x="48" y="504" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="529">Akcja</text><text class="fn-t" x="64" y="554">Wyślij do zespołu</text><text class="fn-s" x="64" y="574">e-mail</text><g class="fn-mark" transform="translate(290 518)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><g class="fn" data-step="3" data-i="5"><rect class="fn-box" x="48" y="608" width="272" height="84" rx="2"/><text class="fn-k" x="64" y="633">Akcja</text><text class="fn-t" x="64" y="658">Opublikuj na czacie</text><text class="fn-s" x="64" y="678">kanał firmy</text><g class="fn-mark" transform="translate(290 622)"><rect width="16" height="16" rx="1"/><path class="fn-plus" d="M8 3.5v9M3.5 8h9"/><path class="fn-check" d="M4 8.5l2.8 2.8L12.5 5"/></g></g><circle class="fl-port" cx="170" cy="92" r="4.5"/><circle class="fl-port" cx="170" cy="132" r="4.5"/><circle class="fl-port" cx="170" cy="216" r="4.5"/><circle class="fl-port" cx="170" cy="256" r="4.5"/><circle class="fl-port" cx="48" cy="442" r="4.5"/><circle class="fl-port" cx="48" cy="546" r="4.5"/><circle class="fl-port" cx="48" cy="650" r="4.5"/><circle class="fl-port" cx="170" cy="340" r="4.5"/></svg>
+            <figcaption id="flow-cap-raporty" class="sr-only">Raporty: Poniedziałek, 8:00 → Pobierz dane → Policz wskaźniki → Utwórz raport, Wyślij do zespołu, Opublikuj na czacie.</figcaption>
+          </figure>
+          <div class="auto-console">
+            <p class="auto-log-h">Dziennik wykonania</p>
+            <ol class="auto-log"><li data-i="0"><span class="lg-t">+0.0 s</span><span class="lg-a">Poniedziałek, 8:00</span><span class="lg-ok">OK</span></li><li data-i="1"><span class="lg-t">+0.0 s</span><span class="lg-a">Pobierz dane</span><span class="lg-ok">OK</span></li><li data-i="2"><span class="lg-t">+0.0 s</span><span class="lg-a">Policz wskaźniki</span><span class="lg-ok">OK</span></li><li data-i="3"><span class="lg-t">+0.0 s</span><span class="lg-a">Utwórz raport</span><span class="lg-ok">OK</span></li><li data-i="4"><span class="lg-t">+0.0 s</span><span class="lg-a">Wyślij do zespołu</span><span class="lg-ok">OK</span></li><li data-i="5"><span class="lg-t">+0.0 s</span><span class="lg-a">Opublikuj na czacie</span><span class="lg-ok">OK</span></li></ol>
+          </div>
+        </div>
+        </div>
+        <p class="auto-cap">Przykładowe scenariusze. Symulacja działa tylko w&nbsp;przeglądarce i&nbsp;nigdzie nie wysyła danych.</p>
+      </div>
+    </section>
+    <section class="svc" id="uslugi" data-tone="light" aria-labelledby="svc-title">
+      <h2 id="svc-title" class="sr-only">Usługi</h2>
+      <div class="svc-grid">
+        <article class="svc-b svc-web">
+          <div class="svc-copy">
+            <h3>Strona, która zamienia odwiedziny w&nbsp;zapytania.</h3>
+            <p class="svc-name">Strony internetowe i&nbsp;landing page'e</p>
+            <p class="svc-body">Projektuję pod Twoich klientów i&nbsp;koduję od zera: jasny przekaz, szybkie ładowanie i&nbsp;formularz, który chce się wypełnić.</p>
+            <a class="link-line" href="#zapytanie">Zapytaj o&nbsp;stronę<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="svc-art"><svg class="art art-web" viewBox="0 0 520 360" aria-hidden="true">
+  <g class="aw-page"><rect x="12" y="40" width="226" height="290" class="aw-frame"/>
+  <rect x="30" y="60" width="56" height="9" class="aw-ink"/>
+  <text x="30" y="122" class="aw-h">Twoja firma</text>
+  <rect x="30" y="138" width="170" height="8" class="aw-soft"/><rect x="30" y="154" width="130" height="8" class="aw-soft"/>
+  <rect x="30" y="186" width="150" height="40" class="aw-cta"/><text x="46" y="211" class="aw-cta-t">Napisz do nas</text>
+  <rect x="30" y="252" width="88" height="56" class="aw-lavb"/><rect x="130" y="252" width="88" height="56" class="aw-yelb"/></g>
+  <path d="M180 206 C240 206 236 70 300 70" class="aw-path"/>
+  <path class="aw-cursor" d="M0 0v22l6-6 4 10 5-2-4-10h8z" transform="translate(150 200)"/>
+  <rect class="aw-fly" x="0" y="0" width="18" height="13"/>
+  <g class="aw-inbox"><rect x="290" y="40" width="220" height="300" class="aw-frame"/><text x="304" y="72" class="aw-ih">Zapytania</text>
+  <g class="aw-count"><rect x="452" y="54" width="44" height="26" class="aw-yel"/><text x="474" y="72" class="aw-ct" text-anchor="middle">+1</text></g></g>
+  <g class="aw-row" style="--i:0"><rect x="300" y="96" width="200" height="46" class="aw-rowbg"/><rect x="312" y="108" width="22" height="22" class="aw-env"/><path d="M312 108l11 11 11-11" class="aw-env-l"/><text x="344" y="117" class="aw-rt">Wycena nowej strony</text><text x="344" y="132" class="aw-rs">dziś</text></g><g class="aw-row" style="--i:1"><rect x="300" y="154" width="200" height="46" class="aw-rowbg"/><rect x="312" y="166" width="22" height="22" class="aw-env"/><path d="M312 166l11 11 11-11" class="aw-env-l"/><text x="344" y="175" class="aw-rt">Termin rozmowy</text><text x="344" y="190" class="aw-rs">dziś</text></g><g class="aw-row" style="--i:2"><rect x="300" y="212" width="200" height="46" class="aw-rowbg"/><rect x="312" y="224" width="22" height="22" class="aw-env"/><path d="M312 224l11 11 11-11" class="aw-env-l"/><text x="344" y="233" class="aw-rt">Oferta dla firmy</text><text x="344" y="248" class="aw-rs">dziś</text></g><g class="aw-row" style="--i:3"><rect x="300" y="270" width="200" height="46" class="aw-rowbg"/><rect x="312" y="282" width="22" height="22" class="aw-env"/><path d="M312 282l11 11 11-11" class="aw-env-l"/><text x="344" y="291" class="aw-rt">Pytanie o sklep</text><text x="344" y="306" class="aw-rs">dziś</text></g>
+</svg></div>
+        </article>
+        <article class="svc-b svc-speed">
+          <div class="svc-copy">
+            <h3>Szybciej, stabilniej, bez utraty treści.</h3>
+            <p class="svc-name">Modernizacja i&nbsp;optymalizacja stron</p>
+            <p class="svc-body">Wolny albo niestabilny WordPress przepisuję tak, żeby ładował się szybciej i&nbsp;przestał sprawiać problemy. Treści zostają na miejscu.</p>
+            <a class="link-line" href="#zapytanie">Zapytaj o&nbsp;przebudowę<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="svc-art"><svg class="art art-speed" viewBox="0 0 520 420" aria-hidden="true">
+  <text x="20" y="40" class="as-cap">Ładowanie strony</text>
+  <g class="as-state"><text x="500" y="40" class="as-before" text-anchor="end">Przed</text><text x="500" y="40" class="as-after" text-anchor="end">Po</text></g>
+  <path d="M110 64V410M240 64V410M370 64V410M500 64V410" class="as-grid"/>
+  <g class="as-row" style="--i:0"><text x="20" y="103" class="as-lbl">HTML</text><rect class="as-bar" x="110" y="86" height="24" width="210" style="--x1:110px;--w1:210px;--x2:110px;--w2:70px"/></g><g class="as-row" style="--i:1"><text x="20" y="149" class="as-lbl">CSS</text><rect class="as-bar" x="140" y="132" height="24" width="180" style="--x1:140px;--w1:180px;--x2:120px;--w2:52px"/></g><g class="as-row" style="--i:2"><text x="20" y="195" class="as-lbl">JS</text><rect class="as-bar" x="170" y="178" height="24" width="250" style="--x1:170px;--w1:250px;--x2:128px;--w2:88px"/></g><g class="as-row" style="--i:3"><text x="20" y="241" class="as-lbl">Obrazy</text><rect class="as-bar" x="200" y="224" height="24" width="170" style="--x1:200px;--w1:170px;--x2:138px;--w2:46px"/></g><g class="as-row" style="--i:4"><text x="20" y="287" class="as-lbl">Czcionki</text><rect class="as-bar" x="230" y="270" height="24" width="200" style="--x1:230px;--w1:200px;--x2:146px;--w2:60px"/></g><g class="as-row" style="--i:5"><text x="20" y="333" class="as-lbl">Wtyczki</text><rect class="as-bar as-gone" x="260" y="316" height="24" width="230" style="--x1:260px;--w1:230px;--x2:110px;--w2:0.01px"/></g><g class="as-row" style="--i:6"><text x="20" y="379" class="as-lbl">Formularz</text><rect class="as-bar" x="290" y="362" height="24" width="150" style="--x1:290px;--w1:150px;--x2:156px;--w2:40px"/></g>
+  <rect class="as-line" x="108" y="64" width="3" height="346"/>
+</svg></div>
+        </article>
+        <article class="svc-b svc-app">
+          <div class="svc-copy">
+            <h3>Narzędzie skrojone pod to, jak pracujesz.</h3>
+            <p class="svc-name">Dedykowane aplikacje webowe</p>
+            <p class="svc-body">Panele, kalendarze, bazy klientów i&nbsp;zamówień w&nbsp;jednym miejscu, zamiast arkuszy, maili i&nbsp;karteczek.</p>
+            <a class="link-line" href="#zapytanie">Zapytaj o&nbsp;aplikację<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="svc-art"><svg class="art art-app" viewBox="0 0 760 340" aria-hidden="true">
+  <rect x="10" y="20" width="740" height="310" rx="2" class="ap-frame"/>
+  <rect x="10" y="20" width="166" height="310" class="ap-side"/>
+  <path d="M30 50h3v-3h3v3h3v3h-3v3h-3v-3h-3z" class="ap-logo"/>
+  <rect x="28" y="88" width="130" height="30" class="ap-nav-on"/><text x="42" y="108" class="ap-nav-t on">Klienci</text>
+  <text x="42" y="146" class="ap-nav-t">Zamówienia</text><text x="42" y="178" class="ap-nav-t">Kalendarz</text>
+  <text x="200" y="66" class="ap-h">Klienci</text>
+  <g class="ap-row" style="--i:0"><rect x="200" y="92" width="330" height="38" class="ap-rowbg"/><text x="216" y="116" class="ap-name">Anna K.</text><rect x="330" y="107" width="90" height="8" class="ap-soft"/><g class="ap-pill"><rect x="440" y="100" width="76" height="22" class="ap-pill-bg"/><text x="478" y="115" class="ap-pill-a" text-anchor="middle">nowe</text><text x="478" y="115" class="ap-pill-b" text-anchor="middle">gotowe</text></g></g><g class="ap-row" style="--i:1"><rect x="200" y="138" width="330" height="38" class="ap-rowbg"/><text x="216" y="162" class="ap-name">Tomasz W.</text><rect x="330" y="153" width="90" height="8" class="ap-soft"/><g class="ap-pill"><rect x="440" y="146" width="76" height="22" class="ap-pill-bg"/><text x="478" y="161" class="ap-pill-a" text-anchor="middle">nowe</text><text x="478" y="161" class="ap-pill-b" text-anchor="middle">gotowe</text></g></g><g class="ap-row" style="--i:2"><rect x="200" y="184" width="330" height="38" class="ap-rowbg"/><text x="216" y="208" class="ap-name">Magda Z.</text><rect x="330" y="199" width="90" height="8" class="ap-soft"/><g class="ap-pill"><rect x="440" y="192" width="76" height="22" class="ap-pill-bg"/><text x="478" y="207" class="ap-pill-a" text-anchor="middle">nowe</text><text x="478" y="207" class="ap-pill-b" text-anchor="middle">gotowe</text></g></g><g class="ap-row" style="--i:3"><rect x="200" y="230" width="330" height="38" class="ap-rowbg"/><text x="216" y="254" class="ap-name">Piotr R.</text><rect x="330" y="245" width="90" height="8" class="ap-soft"/><g class="ap-pill"><rect x="440" y="238" width="76" height="22" class="ap-pill-bg"/><text x="478" y="253" class="ap-pill-a" text-anchor="middle">nowe</text><text x="478" y="253" class="ap-pill-b" text-anchor="middle">gotowe</text></g></g><g class="ap-row" style="--i:4"><rect x="200" y="276" width="330" height="38" class="ap-rowbg"/><text x="216" y="300" class="ap-name">Julia L.</text><rect x="330" y="291" width="90" height="8" class="ap-soft"/><g class="ap-pill"><rect x="440" y="284" width="76" height="22" class="ap-pill-bg"/><text x="478" y="299" class="ap-pill-a" text-anchor="middle">nowe</text><text x="478" y="299" class="ap-pill-b" text-anchor="middle">gotowe</text></g></g>
+  <rect x="560" y="50" width="176" height="114" class="ap-panel"/><rect class="ap-bar" style="--i:0" x="574" y="110" width="20" height="40"/><rect class="ap-bar" style="--i:1" x="604" y="88" width="20" height="62"/><rect class="ap-bar" style="--i:2" x="634" y="98" width="20" height="52"/><rect class="ap-bar" style="--i:3" x="664" y="66" width="20" height="84"/><rect class="ap-bar" style="--i:4" x="694" y="80" width="20" height="70"/><rect class="ap-bar" style="--i:5" x="724" y="54" width="20" height="96"/>
+  <rect x="560" y="180" width="176" height="146" class="ap-panel"/><text x="574" y="204" class="ap-ph">Kalendarz</text><text x="586" y="226" class="ap-day" text-anchor="middle">Pn</text><text x="620" y="226" class="ap-day" text-anchor="middle">Wt</text><text x="654" y="226" class="ap-day" text-anchor="middle">Śr</text><text x="688" y="226" class="ap-day" text-anchor="middle">Cz</text><text x="722" y="226" class="ap-day" text-anchor="middle">Pt</text><rect x="572" y="236" width="28" height="24" class="ap-cell"/><rect x="606" y="236" width="28" height="24" class="ap-cell"/><rect x="640" y="236" width="28" height="24" class="ap-cell"/><rect x="674" y="236" width="28" height="24" class="ap-cell"/><rect x="708" y="236" width="28" height="24" class="ap-cell"/><rect x="572" y="266" width="28" height="24" class="ap-cell"/><rect x="606" y="266" width="28" height="24" class="ap-cell"/><rect x="640" y="266" width="28" height="24" class="ap-cell"/><rect x="674" y="266" width="28" height="24" class="ap-cell"/><rect x="708" y="266" width="28" height="24" class="ap-cell"/><rect x="572" y="296" width="28" height="24" class="ap-cell"/><rect x="606" y="296" width="28" height="24" class="ap-cell"/><rect x="640" y="296" width="28" height="24" class="ap-cell"/><rect x="674" y="296" width="28" height="24" class="ap-cell"/><rect x="708" y="296" width="28" height="24" class="ap-cell"/>
+  <rect class="ap-hot" x="572" y="236" width="28" height="24"/>
+</svg></div>
+        </article>
+      </div>
+    </section>
+    <section class="proc" id="jak-pracuje" data-tone="light" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="proc-head">
+          <h2 id="process-title">Jak pracuję</h2>
+          <p>Jeden projekt, cztery etapy. Tak wygląda Twoja strona po każdym z&nbsp;nich.</p>
+        </div>
+        <div class="board">
+          <svg class="board-path" aria-hidden="true"><path class="bp-base"/><path class="bp-draw"/></svg>
+          <ol class="board-list" aria-label="Tablica projektu">
+          <li class="bd-item bd-1">
+            <div class="bd-art art-notes" aria-hidden="true"><p class="note note-1">Cel: więcej zapytań ze strony</p><p class="note note-2">Stara strona ładuje się za wolno</p><p class="note note-3">Start: przed sezonem</p></div>
+            <div class="bd-text">
+              <span class="bd-n" aria-hidden="true">1</span>
+              <h3>Rozmowa</h3>
+              <p>Poznaję Twoją firmę, cel i&nbsp;budżet. Mówię wprost, czy i&nbsp;jak mogę pomóc.</p>
+              <p class="bd-out">Efekt: notatki i&nbsp;cel projektu</p>
+            </div>
+          </li>
+          <li class="bd-item bd-2">
+            <div class="bd-art art-wf" aria-hidden="true"><div class="wf"><div class="wf-nav"><i></i><i></i><i></i><i></i></div><div class="wf-hero"><div class="wf-lines"><i></i><i></i><i></i></div><div class="wf-img"></div></div><div class="wf-btn"></div><div class="wf-cols"><i></i><i></i><i></i></div></div><span class="wf-pin"><svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>Większy przycisk?</span></div>
+            <div class="bd-text">
+              <span class="bd-n" aria-hidden="true">2</span>
+              <h3>Projekt</h3>
+              <p>Makiety i&nbsp;projekt graficzny, które oglądasz i&nbsp;komentujesz, zanim powstanie kod.</p>
+              <p class="bd-out">Efekt: makieta strony</p>
+            </div>
+          </li>
+          <li class="bd-item bd-3">
+            <div class="bd-art art-code" aria-hidden="true"><div class="code-bar"><i></i><i></i><i></i><b>index.html</b></div><pre><code><span class="c-t">&lt;section</span> <span class="c-a">class</span>=<span class="c-s">"hero"</span><span class="c-t">&gt;</span>
+  <span class="c-t">&lt;h1&gt;</span>Twoja firma<span class="c-t">&lt;/h1&gt;</span>
+  <span class="c-t">&lt;a</span> <span class="c-a">class</span>=<span class="c-s">"btn"</span><span class="c-t">&gt;</span>Napisz<span class="c-t">&lt;/a&gt;</span>
+<span class="c-t">&lt;/section&gt;</span>
 
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // --- CHANGE: Simplified AOS configuration for a more subtle effect ---
-            AOS.init({
-                duration: 600, // Reduced duration for a quicker feel
-                easing: 'ease-in-out-cubic', // A smooth easing function
-                once: true, 
-                mirror: false 
-            });
+<span class="c-a">.btn</span> { <span class="c-p">background</span>: <span class="c-s">#FFE34D</span>; }<span class="caret"></span></code></pre></div>
+            <div class="bd-text">
+              <span class="bd-n" aria-hidden="true">3</span>
+              <h3>Kod</h3>
+              <p>To, co zaprojektowane, koduję samodzielnie, bez tłumaczenia projektu komuś innemu.</p>
+              <p class="bd-out">Efekt: działający kod</p>
+            </div>
+          </li>
+          <li class="bd-item bd-4">
+            <div class="bd-art art-live"><div class="mk-win"><span class="mk-bar"><i></i><i></i><b>twojafirma.pl</b><em>online</em></span><img src="assets/img/compare-new.svg" width="1200" height="900" alt="Gotowa strona działająca pod własnym adresem." loading="lazy" decoding="async"></div></div>
+            <div class="bd-text">
+              <span class="bd-n" aria-hidden="true">4</span>
+              <h3>Wdrożenie</h3>
+              <p>Uruchomienie strony i&nbsp;testy na prawdziwych telefonach i&nbsp;komputerach.</p>
+              <p class="bd-out">Efekt: strona online</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="about" id="o-mnie" data-tone="dark" aria-labelledby="about-title">
+      <div class="about-in">
+        <figure class="ab-photo">
+          <div class="ab-field" aria-hidden="true"><svg class="plus ab-plus" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg></div>
+          <div class="ab-frame" data-placeholder="photo"><span>Tu pojawi się zdjęcie</span></div>
+        </figure>
+        <div class="ab-text">
+          <h2 id="about-title">Nie agencja. Nie zespół. Po&nbsp;prostu ja.</h2>
+          <p class="ab-big">Projektuję strony i&nbsp;aplikacje, koduję je i&nbsp;wdrażam. Kiedy do mnie piszesz, rozmawiasz z&nbsp;osobą, która faktycznie siedzi nad Twoim projektem.</p>
+          <p>Bez opiekuna klienta, który przekazuje wiadomości dalej, i&nbsp;bez gubienia ustaleń między grafikiem, programistą a&nbsp;integratorem. Lubię proste rozwiązania, jasne terminy i&nbsp;rozmowę bez żargonu. Pracuję po polsku i&nbsp;po angielsku.</p>
+          <p class="ab-skills"><span>Design</span><svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg><span>Development</span><svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg><span>Automation</span></p>
+          <svg class="ab-sign" viewBox="0 0 260 90" aria-hidden="true"><path d="M18 58c24-6 40-26 52-38-6 20-10 40-12 58M34 44c26-4 52-8 78-6" /><path d="M128 62c18-20 34-30 44-26 8 4-6 22-2 26 6 6 26-24 40-22 10 2-2 18 8 18 10 0 22-10 30-16" /></svg>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="zapytanie" data-tone="yellow" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-intro">
+          <h2 id="contact-title" aria-label="Opowiedz mi o swoim projekcie."><span aria-hidden="true">Opowiedz mi o&nbsp;swojej <span class="rot"><span class="rot-w">stronie.</span><span class="rot-w">aplikacji.</span><span class="rot-w">automatyzacji.</span></span></span></h2>
+          <p>Wypełnij krótki formularz. Odpiszę z&nbsp;pytaniami albo propozycją rozmowy. Bez zobowiązań, wystarczy kilka zdań.</p>
+          <svg class="contact-arrow" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 52h150V18l70 42-70 42V68H0z"/></svg>
+        </div>
+        <form id="inquiry-form" novalidate data-messages='{"required": "To pole jest wymagane.", "email": "Wpisz poprawny adres e-mail, np. jan@firma.pl.", "sending": "Wysyłanie…", "sent": "Dziękuję! Zapytanie zostało wysłane. Odpiszę na podany adres e-mail.", "failed": "Nie udało się wysłać zapytania. Sprawdź połączenie i spróbuj ponownie.", "notConnected": "Formularz nie jest jeszcze podłączony do skrzynki, więc zapytanie nie zostało wysłane."}'>
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Imię i nazwisko <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required data-validate aria-describedby="f-name-error">
+              <p class="error-msg" id="f-name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required data-validate aria-describedby="f-email-error">
+              <p class="error-msg" id="f-email-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Czego potrzebujesz?</legend>
+            <div class="chips"><label class="chip"><input type="checkbox" name="type" value="Strona / landing page"><span><svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>Strona / landing page</span></label><label class="chip"><input type="checkbox" name="type" value="Przebudowa / przyspieszenie"><span><svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>Przebudowa / przyspieszenie</span></label><label class="chip"><input type="checkbox" name="type" value="Aplikacja webowa"><span><svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>Aplikacja webowa</span></label><label class="chip"><input type="checkbox" name="type" value="Automatyzacja / integracje"><span><svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>Automatyzacja / integracje</span></label><label class="chip"><input type="checkbox" name="type" value="Coś innego"><span><svg class="plus " viewBox="0 0 10 10" aria-hidden="true"><path d="M3.9 0h2.2v3.9H10v2.2H6.1V10H3.9V6.1H0V3.9h3.9z"/></svg>Coś innego</span></label></div>
+          </fieldset>
+          <div class="row">
+            <div class="field">
+              <label for="f-budget">Budżet <span class="hint">(orientacyjnie)</span></label>
+              <select id="f-budget" name="budget"><option value="">Wybierz…</option><option>do 5 000 zł</option><option>5 000–15 000 zł</option><option>15 000–30 000 zł</option><option>powyżej 30 000 zł</option><option>Jeszcze nie wiem</option></select>
+            </div>
+            <div class="field">
+              <label for="f-when">Kiedy chcesz zacząć?</label>
+              <select id="f-when" name="timeline"><option value="">Wybierz…</option><option>Jak najszybciej</option><option>W ciągu 1–2 miesięcy</option><option>Za 3 miesiące lub później</option><option>Jeszcze nie wiem</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Opisz projekt <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="f-msg" name="message" rows="4" required data-validate aria-describedby="f-msg-error" placeholder="Czym zajmuje się Twoja firma i co chcesz osiągnąć?"></textarea>
+            <p class="error-msg" id="f-msg-error" aria-live="polite"></p>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Nie wypełniaj <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <p class="consent">Pola oznaczone <span class="req">*</span> są wymagane. Dane z&nbsp;formularza wykorzystam wyłącznie do odpowiedzi na zapytanie.</p>
+          <div class="form-foot">
+            <button class="btn btn-ink btn-big" type="submit">Wyślij zapytanie<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-            // Mobile Menu
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (mobileMenuButton && mobileMenu) {
-                mobileMenuButton.addEventListener('click', () => {
-                    const isHidden = mobileMenu.classList.toggle('hidden'); 
-                    mobileMenuButton.setAttribute('aria-expanded', String(isHidden ? false : true)); 
-                    const icon = mobileMenuButton.querySelector('svg');
-                    if (!mobileMenu.classList.contains('hidden')) { 
-                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
-                    } else { 
-                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />';
-                    }
-                });
-            }
-
-            // Smooth Scroll & Close Mobile Menu
-            const navLinks = document.querySelectorAll('#desktop-menu-links a, #mobile-menu a, footer a[href^="#"]');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function (e) {
-                    const href = this.getAttribute('href');
-                    if (href && href.startsWith('#')) {
-                        e.preventDefault();
-                        const targetId = href.substring(1);
-                        const targetElement = document.getElementById(targetId);
-
-                        if (targetElement) {
-                            const navHeight = document.getElementById('main-nav').offsetHeight;
-                            const elementPosition = targetElement.getBoundingClientRect().top;
-                            const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-                            
-                            window.scrollTo({
-                                top: offsetPosition,
-                                behavior: 'smooth'
-                            });
-
-                            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                                mobileMenu.classList.add('hidden');
-                                mobileMenuButton.setAttribute('aria-expanded', 'false');
-                                const icon = mobileMenuButton.querySelector('svg');
-                                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />';
-                            }
-                        }
-                    }
-                });
-            });
-
-            // Animate Stats Numbers
-            function animateValue(element, start, end, duration) {
-                let startTimestamp = null;
-                const step = (timestamp) => {
-                    if (!startTimestamp) startTimestamp = timestamp;
-                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                    element.innerText = Math.floor(progress * (end - start) + start).toLocaleString();
-                    if (progress < 1) {
-                        window.requestAnimationFrame(step);
-                    } else {
-                         element.innerText = end.toLocaleString(); 
-                    }
-                };
-                window.requestAnimationFrame(step);
-            }
-            const statsSection = document.getElementById('stats');
-            if (statsSection) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            const statNumbers = entry.target.querySelectorAll('.stat-number');
-                            statNumbers.forEach(el => {
-                                const target = parseInt(el.dataset.target);
-                                if (!el.dataset.animated) { 
-                                    animateValue(el, 0, target, 2000); 
-                                    el.dataset.animated = true; 
-                                }
-                            });
-                            observer.unobserve(entry.target); // Stop observing after animation
-                        }
-                    });
-                }, { threshold: 0.2 }); 
-                observer.observe(statsSection);
-            }
-
-            // Lightbox Gallery
-            const lightboxModal = document.getElementById('lightboxModal');
-            const lightboxImage = document.getElementById('lightboxImage');
-            const lightboxClose = document.getElementById('lightboxClose');
-            const lightboxPrev = document.getElementById('lightboxPrev');
-            const lightboxNext = document.getElementById('lightboxNext');
-            const galleryImgElements = document.querySelectorAll('.gallery-item img'); 
-            let currentImageIndex = 0;
-            let imagesData = [];
-
-            if (lightboxModal && galleryImgElements.length > 0) {
-                galleryImgElements.forEach((item, index) => { 
-                    imagesData.push({
-                        thumbSrc: item.src,
-                        fullSrc: item.dataset.lightboxSrc || item.src, 
-                        alt: item.alt
-                    });
-                    item.addEventListener('click', () => {
-                        currentImageIndex = index;
-                        openLightbox();
-                    });
-                });
-
-                function openLightbox() {
-                    if (imagesData[currentImageIndex]) {
-                        lightboxImage.src = imagesData[currentImageIndex].fullSrc;
-                        lightboxImage.alt = imagesData[currentImageIndex].alt;
-                        lightboxModal.classList.add('open');
-                        updateLightboxNav();
-                    }
-                }
-
-                function closeLightbox() {
-                    lightboxModal.classList.remove('open');
-                }
-
-                function showPrevImage() {
-                    currentImageIndex = (currentImageIndex - 1 + imagesData.length) % imagesData.length;
-                    openLightbox();
-                }
-
-                function showNextImage() {
-                    currentImageIndex = (currentImageIndex + 1) % imagesData.length;
-                    openLightbox();
-                }
-                
-                function updateLightboxNav() {
-                    lightboxPrev.style.display = imagesData.length > 1 ? 'flex' : 'none';
-                    lightboxNext.style.display = imagesData.length > 1 ? 'flex' : 'none';
-                }
-
-
-                lightboxClose.addEventListener('click', closeLightbox);
-                lightboxPrev.addEventListener('click', showPrevImage);
-                lightboxNext.addEventListener('click', showNextImage);
-                
-                lightboxModal.addEventListener('click', (e) => { 
-                    if (e.target === lightboxModal) {
-                        closeLightbox();
-                    }
-                });
-
-                document.addEventListener('keydown', (e) => { 
-                    if (lightboxModal.classList.contains('open')) {
-                        if (e.key === 'Escape') closeLightbox();
-                        if (e.key === 'ArrowLeft' && imagesData.length > 1) showPrevImage();
-                        if (e.key === 'ArrowRight' && imagesData.length > 1) showNextImage();
-                    }
-                });
-            }
-
-
-            // Current Year in Footer
-            const currentYearElement = document.getElementById('currentYear');
-            if (currentYearElement) {
-                currentYearElement.textContent = new Date().getFullYear();
-            }
-
-            // Nav background on scroll
-            const nav = document.getElementById('main-nav');
-            if (nav) {
-                window.addEventListener('scroll', () => {
-                    if (window.scrollY > 50) {
-                        nav.classList.add('bg-opacity-90', 'backdrop-blur-md', 'shadow-xl');
-                        nav.classList.remove('shadow-md');
-                    } else {
-                        nav.classList.remove('bg-opacity-90', 'backdrop-blur-md', 'shadow-xl');
-                        nav.classList.add('shadow-md');
-                    }
-                });
-            }
-        });
-    </script>
+  <footer class="site-foot" data-tone="dark">
+    <div class="wrap">
+      <div class="foot-row">
+        <span>© 2026 projekt+kod</span>
+        <nav aria-label="Stopka"><a href="#realizacje">Realizacje</a><a href="#automatyzacja">Automatyzacja</a><a href="#uslugi">Usługi</a><a href="#jak-pracuje">Jak pracuję</a><a href="#o-mnie">O mnie</a><a href="#zapytanie">Zapytanie</a><a href="en/" hreflang="en" lang="en">English</a></nav>
+      </div>
+      <p class="giant" aria-hidden="true">projekt<span>+</span>kod</p>
+    </div>
+  </footer>
 </body>
 </html>
