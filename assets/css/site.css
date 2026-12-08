@@ -350,17 +350,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 .auto-tab:hover { color: var(--cream); background: var(--petrol-2); }
 .auto-tab[aria-selected="true"] { background: var(--mint); color: var(--petrol); }
 .auto-tab:focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; }
-.auto-ctl { display: flex; align-items: center; gap: 1.25rem; padding: 0.6rem 0.6rem 0.6rem 1.25rem; }
-.auto-run { padding: 0.8rem 1.2rem; }
-.auto-run svg { width: 16px; height: 16px; }
-.auto-run:hover svg { transform: none; }
+.auto-ctl { display: flex; align-items: center; gap: 1.25rem; padding: 0.6rem 1.25rem; }
 .auto-status { margin: 0; display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.875rem; font-weight: 700; color: var(--on-petrol-2); order: -1; }
 .auto-dot { width: 0.7rem; height: 0.7rem; border: 2px solid var(--mint); }
 .auto[data-state="running"] .auto-dot { background: var(--yellow); border-color: var(--yellow); animation: blink 0.8s steps(2) infinite; }
 .auto[data-state="done"] .auto-dot { background: var(--mint); }
 .auto[data-state="done"] .auto-status { color: var(--cream); }
 @keyframes blink { 50% { opacity: 0.25; } }
-.auto-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); }
+.auto-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); }
 .auto-panel[hidden] { display: none; }
 .auto-fig { margin: 0; padding: clamp(1.25rem, 3vw, 2.5rem); }
 .flow { width: 100%; height: auto; overflow: visible; }
@@ -385,14 +382,24 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 .fl-pulse-ring { fill: none; stroke: var(--yellow); stroke-width: 1.5; opacity: 0.5; }
 .auto-console { border-left: 2px solid var(--mint); padding: clamp(1.25rem, 2.5vw, 2rem); font-size: 0.875rem; background: rgb(17 18 16 / 0.35); }
 .auto-log-h { margin: 0 0 1rem; font: 800 0.75rem/1 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mint); }
-.auto-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
-.auto-log li { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: baseline; color: var(--on-petrol-2); opacity: 0.35; transition: opacity 0.3s var(--ease), color 0.3s var(--ease); }
-.auto-log li.is-on { opacity: 1; color: var(--cream); }
-.lg-t { color: var(--mint); font: 500 0.8125rem var(--mono); }
-.lg-a { font-weight: 600; }
-.lg-ok { color: var(--petrol); background: var(--yellow); padding: 0.1rem 0.35rem; font: 700 0.6875rem var(--mono); visibility: hidden; }
-.auto-log li.is-ok .lg-ok { visibility: visible; }
-.auto-cap { margin: 1.25rem 0 0; font-size: 0.8125rem; font-weight: 600; color: var(--on-petrol-2); }
+.auto-console { display: flex; flex-direction: column; }
+.auto-chores { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; counter-reset: ch; }
+.auto-chores li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.7rem; align-items: start; color: var(--cream); font-size: 0.9375rem; line-height: 1.4; font-weight: 600; counter-increment: ch; }
+.auto-chores li::before { content: counter(ch); font: 800 0.6875rem/1 var(--display); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 2px solid var(--mint); color: var(--mint); transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease); }
+.ch-t { text-decoration: line-through 2px transparent; transition: color 0.35s var(--ease), text-decoration-color 0.35s var(--ease); }
+.ch-b { padding-top: 0.1rem; }
+.ch-x { display: inline-block; vertical-align: 0.1em; margin-left: 0.2rem; color: var(--petrol); background: var(--yellow); padding: 0.15rem 0.4rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; clip-path: inset(0 100% 0 0); transition: clip-path 0.35s var(--ease); }
+.auto-chores li.is-gone::before { background: var(--petrol-3); border-color: var(--petrol-3); color: var(--on-petrol-2); }
+.auto-chores li.is-gone .ch-t { color: var(--on-petrol-2); text-decoration-color: var(--yellow); }
+.auto-chores li.is-gone .ch-x { clip-path: inset(0 0 0 0); }
+.auto-now { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 2px solid var(--petrol-3); color: var(--on-petrol-2); font-size: 0.9375rem; line-height: 1.45; transition: color 0.35s var(--ease), border-color 0.35s var(--ease); }
+.auto-panel.is-done .auto-now { color: var(--cream); border-color: var(--yellow); }
+.auto-link { margin-top: auto; padding-top: 1.25rem; align-self: flex-start; display: inline-flex; align-items: center; gap: 0.5rem; color: var(--mint); font-weight: 700; font-size: 0.9375rem; text-decoration: underline 2px; text-underline-offset: 0.3em; }
+.auto-link svg { width: 1.1rem; height: 1.1rem; transition: transform 0.25s var(--ease); }
+.auto-link:hover { color: var(--cream); }
+.auto-link:hover svg { transform: translateX(3px); }
+.auto-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .ch-t, .ch-x, .auto-chores li::before, .auto-now { transition: none; } }
 
 /* ---------- Services: three abutting colour blocks ---------- */
 .svc { background: var(--graphite); }
@@ -658,7 +665,7 @@ fieldset legend { padding: 0; margin-bottom: 0.75rem; }
   .site-head .head-cta { margin-left: auto; }
   .auto-panel { grid-template-columns: minmax(0, 1fr); }
   .auto-console { border-left: 0; border-top: 2px solid var(--mint); }
-  .auto-log { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  .auto-chores { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
 }
 @media (max-width: 960px) {
   .hero-in { grid-template-columns: minmax(0, 1fr); padding-right: var(--gutter); min-height: 0; }
@@ -699,7 +706,7 @@ fieldset legend { padding: 0; margin-bottom: 0.75rem; }
   .auto-tab { border-bottom: 2px solid var(--mint); }
   .auto-tab:nth-child(2n) { border-right: 0; }
   .auto-ctl { justify-content: space-between; padding: 0.75rem; }
-  .auto-log { grid-template-columns: minmax(0, 1fr); }
+  .auto-chores { grid-template-columns: minmax(0, 1fr); }
   .work-cta { grid-template-columns: minmax(0, 1fr); margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
   .work-cta .btn { grid-column: 1; grid-row: auto; justify-self: start; }
 }

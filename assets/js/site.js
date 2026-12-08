@@ -86,10 +86,8 @@ const FORM_ENDPOINT = "";
   if (auto) {
     const L = JSON.parse(auto.dataset.labels);
     const tabs = [...auto.querySelectorAll('[role="tab"]')];
-    const runBtn = auto.querySelector(".auto-run");
-    const runLabel = runBtn.querySelector("span");
     const statusT = auto.querySelector(".auto-status-t");
-    let token = 0, timers = [], loop = null, visible = false, userRan = false;
+    let token = 0, timers = [], loop = null, visible = false;
 
     const panel = () => auto.querySelector(".auto-panel:not([hidden])");
     const svgOf = (p) => [...p.querySelectorAll("svg.flow")].find((s) => s.getBoundingClientRect().width > 0);
@@ -100,7 +98,8 @@ const FORM_ENDPOINT = "";
       p.querySelectorAll(".fn").forEach((n) => n.classList.remove("is-run", "is-done"));
       p.querySelectorAll(".fl-wire").forEach((w) => w.classList.remove("is-live"));
       p.querySelectorAll(".fl-pulse, .fl-pulse-ring").forEach((d) => d.remove());
-      p.querySelectorAll(".auto-log li").forEach((li) => { li.classList.remove("is-on", "is-ok"); li.querySelector(".lg-t").textContent = "+0.0 s"; });
+      p.querySelectorAll(".auto-chores li").forEach((li) => li.classList.remove("is-gone"));
+      p.classList.remove("is-done");
     };
     const stop = () => { token++; timers.forEach(clearTimeout); timers = []; clearTimeout(loop); };
 
@@ -136,42 +135,35 @@ const FORM_ENDPOINT = "";
       const svg = svgOf(p);
       reset(p);
       setState("running", L.running);
-      runBtn.disabled = true;
       const fast = still.matches;
       const nodes = (step) => svg ? [...svg.querySelectorAll(`.fn[data-step="${step}"]`)] : [];
-      const logs = [...p.querySelectorAll(".auto-log li")];
-      const t0 = performance.now();
-      const stamp = (i) => {
-        const li = logs[i]; if (!li) return;
-        li.querySelector(".lg-t").textContent = `+${((performance.now() - t0) / 1000).toFixed(1)} s`;
-        li.classList.add("is-on");
-      };
-      const done = (i) => logs[i] && logs[i].classList.add("is-ok");
-      for (let step = 0; step < 3; step++) {
-        nodes(step).forEach((n) => n.classList.add("is-run"));
-        stamp(step);
-        await wait(fast ? 60 : 650); if (my !== token) return;
-        nodes(step).forEach((n) => { n.classList.remove("is-run"); n.classList.add("is-done"); });
-        done(step);
+      const steps = svg ? Math.max(...[...svg.querySelectorAll(".fn")].map((n) => +n.dataset.step)) + 1 : 0;
+      const finished = new Set();
+      const chores = [...p.querySelectorAll(".auto-chores li")];
+      const tick = () => chores.forEach((li) => {
+        if (li.dataset.for.split(" ").every((i) => finished.has(i))) li.classList.add("is-gone");
+      });
+      for (let step = 0; step < steps; step++) {
+        const ns = nodes(step);
+        for (let j = 0; j < ns.length; j++) {
+          ns[j].classList.add("is-run");
+          if (j < ns.length - 1) { await wait(fast ? 20 : 200); if (my !== token) return; }
+        }
+        await wait(fast ? 60 : (ns.length > 1 ? 500 : 650)); if (my !== token) return;
+        for (let j = 0; j < ns.length; j++) {
+          ns[j].classList.remove("is-run"); ns[j].classList.add("is-done");
+          finished.add(ns[j].dataset.i); tick();
+          if (ns.length > 1) { await wait(fast ? 20 : 260); if (my !== token) return; }
+        }
         const wires = svg ? [...svg.querySelectorAll(`.fl-wire[data-from="${step}"]`)] : [];
         wires.forEach((w) => w.classList.add("is-live"));
-        if (!fast && svg) await Promise.all(wires.map((w) => pulse(svg, w, step === 2 ? 900 : 650, my)));
+        if (!fast && svg && wires.length) await Promise.all(wires.map((w) => pulse(svg, w, wires.length > 1 ? 900 : 650, my)));
         if (my !== token) return;
       }
-      const acts = nodes(3);
-      for (let j = 0; j < acts.length; j++) {
-        acts[j].classList.add("is-run"); stamp(3 + j);
-        await wait(fast ? 40 : 260); if (my !== token) return;
-      }
-      await wait(fast ? 40 : 450); if (my !== token) return;
-      for (let j = 0; j < acts.length; j++) {
-        acts[j].classList.remove("is-run"); acts[j].classList.add("is-done"); done(3 + j);
-        await wait(fast ? 20 : 160); if (my !== token) return;
-      }
-      setState("done", L.done.replace("{n}", logs.length));
-      runBtn.disabled = false;
-      runLabel.textContent = L.again;
-      if (!fast && !userRan && visible) loop = setTimeout(() => { if (visible && !userRan) run(); }, 4500);
+      await wait(fast ? 20 : 250); if (my !== token) return;
+      p.classList.add("is-done");
+      setState("done", p.dataset.done || L.done);
+      if (!fast && visible) loop = setTimeout(() => { if (visible) run(); }, 4500);
     };
 
     const select = (tab, focus) => {
@@ -184,10 +176,8 @@ const FORM_ENDPOINT = "";
       if (focus) tab.focus();
       stop();
       reset(panel());
-      runBtn.disabled = false;
-      runLabel.textContent = L.run;
       setState("idle", L.idle);
-      if (!still.matches && visible) run();
+      if (visible) run();
     };
     tabs.forEach((t, i) => {
       t.addEventListener("click", () => select(t));
@@ -198,12 +188,11 @@ const FORM_ENDPOINT = "";
         if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1], true); }
       });
     });
-    runBtn.addEventListener("click", () => { userRan = true; run(); });
     setState("idle", L.idle);
     onView(auto.querySelector(".auto-demo"), (inView) => {
       visible = inView;
-      if (inView && !still.matches && auto.dataset.state === "idle") run();
-      if (!inView && !userRan) { stop(); }
+      if (inView && auto.dataset.state === "idle") run();
+      if (!inView && !still.matches) { stop(); reset(panel()); setState("idle", L.idle); }
     }, { threshold: 0.45 });
     window.addEventListener("resize", () => { if (auto.dataset.state === "running") run(); });
   }
