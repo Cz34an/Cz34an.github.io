@@ -1,0 +1,1 @@
+import{t as e}from"./motion.D4-u50Do.js";var t=document.querySelector(`.about`);t&&e(t,e=>{e&&t.classList.add(`is-in`)},{threshold:.3});

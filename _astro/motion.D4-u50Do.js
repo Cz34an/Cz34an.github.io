@@ -1,0 +1,1 @@
+var e=window.matchMedia(`(prefers-reduced-motion: reduce)`),t=(e,t,n={threshold:.35})=>{`IntersectionObserver`in window?new IntersectionObserver(e=>e.forEach(e=>t(e.isIntersecting,e)),n).observe(e):t(!0)};export{e as n,t};
