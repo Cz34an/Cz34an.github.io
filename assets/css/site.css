@@ -489,7 +489,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 .as-labels span, .as-row { flex: 1; display: flex; align-items: center; min-height: 1.5rem; }
 .as-labels { font-size: 0.8125rem; font-weight: 700; color: var(--ink); }
 .as-gone-l { position: relative; align-self: flex-start; }
-.as-gone-l::after { content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 2px; margin-top: -1px; background: var(--bad); transform: scaleX(0); transform-origin: left; }
+.as-gone-l::after { content: ""; position: absolute; left: -0.3em; right: -0.45em; top: 50%; height: 0.75em; margin-top: -0.3em; clip-path: inset(0 100% 0 0); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M1 16.5C30 15 66 11 99 3' fill='none' stroke='%238a1a06' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .as-plot { position: relative; border-left: 2px solid var(--ink); }
 .as-gl { position: absolute; top: 1.25rem; bottom: 0; left: var(--p); border-left: 1.5px dashed rgb(17 18 16 / 0.28); }
 .as-bars { position: absolute; inset: 0; }
@@ -505,9 +505,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 .as-axis span:last-child { translate: -100% 0; }
 .as-axis span:last-child::before { left: auto; right: 0; margin-left: 0; }
 .as-legend { display: flex; gap: 0.5rem; margin-left: -0.6rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-.as-lg { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.6rem; border: 2px solid transparent; color: var(--ink-2); }
+.as-lg { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.75rem; color: var(--ink-2); }
 .as-lg::before { content: ""; width: 1.1rem; height: 0.7rem; border: 2px solid var(--ink); background: var(--hatch); }
-.as-lg-b { border-color: var(--bad); color: var(--ink); }
+.as-lg-b { color: var(--ink); }
+.as-loop { position: absolute; inset: -0.2rem -0.15rem; width: calc(100% + 0.3rem); max-width: none; height: calc(100% + 0.4rem); overflow: visible; pointer-events: none; }
+.as-loop path { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+.as-lg-b .as-loop path { stroke: var(--bad); stroke-dashoffset: 0; }
+.as-lg-a .as-loop path { stroke: var(--ink); stroke-dashoffset: 1; opacity: 0; }
 .as-lg-a::before { background: var(--ink); }
 
 .as-head { animation: ash 7s linear infinite; }
@@ -543,46 +547,98 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 .as-bar.as-gone { animation-name: asg; }
 @keyframes asg { 0%, 34% { opacity: 1; } 40%, 92% { opacity: 0; } 94%, 100% { opacity: 1; } }
 .as-gone-l::after { animation: ass 7s var(--ease) infinite; }
-@keyframes ass { 0%, 34% { transform: scaleX(0); } 42%, 90% { transform: scaleX(1); } 94%, 100% { transform: scaleX(0); } }
+@keyframes ass { 0%, 35% { clip-path: inset(0 100% 0 0); } 41%, 90% { clip-path: inset(0 0 0 0); } 93%, 100% { clip-path: inset(0 0 0 100%); } }
 .as-big-old { animation: asbo 7s var(--ease) infinite; }
 .as-big-new { animation: asbn 7s var(--ease) infinite; }
 @keyframes asbo { 0%, 36% { opacity: 1; translate: 0 0; } 41%, 94% { opacity: 0; translate: 0 -0.3em; } 95% { opacity: 0; translate: 0 0.3em; } 100% { opacity: 1; translate: 0 0; } }
 @keyframes asbn { 0%, 53% { opacity: 0; translate: 0 0.3em; } 58%, 88% { opacity: 1; translate: 0 0; } 93%, 100% { opacity: 0; translate: 0 -0.3em; } }
 .as-lg-b { animation: aslb 7s var(--ease) infinite; }
 .as-lg-a { animation: asla 7s var(--ease) infinite; }
-@keyframes aslb { 0%, 35% { border-color: var(--bad); color: var(--ink); } 40%, 92% { border-color: transparent; color: var(--ink-2); } 96%, 100% { border-color: var(--bad); color: var(--ink); } }
-@keyframes asla { 0%, 35% { border-color: transparent; color: var(--ink-2); } 40%, 92% { border-color: var(--ink); color: var(--ink); } 96%, 100% { border-color: transparent; color: var(--ink-2); } }
+@keyframes aslb { 0%, 35% { color: var(--ink); } 40%, 92% { color: var(--ink-2); } 96%, 100% { color: var(--ink); } }
+@keyframes asla { 0%, 35% { color: var(--ink-2); } 40%, 92% { color: var(--ink); } 96%, 100% { color: var(--ink-2); } }
+.as-lg-b .as-loop path { animation: aslpb 7s var(--ease) infinite; }
+.as-lg-a .as-loop path { animation: aslpa 7s var(--ease) infinite; }
+@keyframes aslpb { 0%, 35% { stroke-dashoffset: 0; opacity: 1; } 40% { stroke-dashoffset: -1; opacity: 1; } 41%, 93% { stroke-dashoffset: 1; opacity: 0; } 94% { stroke-dashoffset: 1; opacity: 1; } 99%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes aslpa { 0%, 39% { stroke-dashoffset: 1; opacity: 0; } 40% { stroke-dashoffset: 1; opacity: 1; } 46%, 90% { stroke-dashoffset: 0; opacity: 1; } 95% { stroke-dashoffset: -1; opacity: 1; } 96%, 100% { stroke-dashoffset: 1; opacity: 0; } }
 
-/* app illustration: a dashboard at work */
-.ap-frame { fill: #fff; stroke: var(--graphite); stroke-width: 2.5; }
-.ap-side { fill: var(--graphite); }
-.ap-logo { fill: var(--yellow); }
-.ap-nav-on { fill: var(--mint); }
-.ap-nav-t { font: 700 13px var(--text); fill: var(--on-dark-2); }
-.ap-nav-t.on { fill: var(--graphite); }
-.ap-h { font: 800 20px var(--display); fill: var(--graphite); letter-spacing: -0.04em; }
-.ap-rowbg { fill: var(--cream); }
-.ap-name { font: 700 13px var(--text); fill: var(--graphite); }
-.ap-soft { fill: var(--cream-2); }
-.ap-pill-bg { fill: #fff; stroke: var(--graphite); stroke-width: 2; }
-.ap-pill-a, .ap-pill-b { font: 800 11px var(--text); letter-spacing: 0.04em; text-transform: uppercase; }
-.ap-pill-a { fill: var(--graphite); } .ap-pill-b { fill: var(--yellow); opacity: 0; }
-.ap-panel { fill: var(--cream); }
-.ap-bar { fill: var(--graphite); transform-box: fill-box; transform-origin: bottom; }
-.ap-ph { font: 800 12px var(--text); fill: var(--graphite); }
-.ap-day { font: 700 10px var(--text); fill: var(--on-light-2); }
-.ap-cell { fill: #fff; stroke: rgb(17 18 16 / 0.25); stroke-width: 1.5; }
-.ap-hot { fill: var(--yellow); stroke: var(--graphite); stroke-width: 2; }
-.art-app .ap-pill-bg { animation: app 6s var(--ease) infinite; animation-delay: calc(var(--i) * 0.45s); }
-.art-app .ap-pill-a { animation: apa 6s var(--ease) infinite; animation-delay: calc(var(--i) * 0.45s); }
-.art-app .ap-pill-b { animation: apb 6s var(--ease) infinite; animation-delay: calc(var(--i) * 0.45s); }
-@keyframes app { 0%, 15% { fill: #fff; } 22%, 80% { fill: var(--graphite); } 90%, 100% { fill: #fff; } }
-@keyframes apa { 0%, 15% { opacity: 1; } 22%, 80% { opacity: 0; } 90%, 100% { opacity: 1; } }
-@keyframes apb { 0%, 15% { opacity: 0; } 22%, 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
-.art-app .ap-bar { animation: apbar 6s var(--ease) infinite; animation-delay: calc(var(--i) * 0.12s); }
-@keyframes apbar { 0%, 10% { transform: scaleY(0.25); } 30%, 85% { transform: none; } 100% { transform: scaleY(0.25); } }
-.art-app .ap-hot { animation: aphot 6s steps(1) infinite; }
-@keyframes aphot { 0% { transform: translate(0, 0); } 20% { transform: translate(68px, 0); } 40% { transform: translate(34px, 30px); } 60% { transform: translate(136px, 30px); } 80% { transform: translate(102px, 60px); } }
+/* app illustration: a waiter sends an order from the table, the kitchen board moves the ticket from new
+   to cooking to ready, and the waiter's phone hears back. Same window chrome as the web illustration,
+   in a light scheme; the static (reduced-motion) frame is the finished state. */
+.art-app { --mk-cream: var(--graphite); --mk-mute: var(--on-light-2); --mk-mint: var(--petrol-3); --mk-line: #d3cfbf; }
+.art-app .aw-win { fill: var(--cream); }
+.art-app .aw-d2 { stroke: #c4a400; }
+.art-app .aw-dots { stroke: #a9a596; }
+.art-app .aw-rowbg { fill: #fff; }
+.art-app .aw-rowbg-new { stroke: var(--graphite); stroke-width: 1.8; }
+.art-app .aw-cta { stroke: var(--graphite); stroke-width: 2; }
+.art-app .aw-path { stroke: var(--graphite); stroke-width: 1.8; }
+.art-app .aw-cursor { fill: #fff; }
+.art-app .aw-u { fill: var(--on-light-2); }
+.art-app .aw-new { fill: var(--yellow); stroke: var(--graphite); stroke-width: 1.4; }
+.art-app .aw-newdot { fill: var(--graphite); }
+.art-app .aw-newt { fill: var(--graphite); }
+.rs-h { font: 800 18px var(--text); fill: var(--graphite); letter-spacing: -0.03em; }
+.rs-ch { font: 800 11px var(--text); fill: var(--graphite); }
+.rs-notch { fill: var(--graphite); }
+.rs-ck { fill: none; stroke: var(--petrol-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rs-ckb { stroke: var(--graphite); }
+.rs-btn { fill: #fff; }
+.rs-new, .rs-tm, .rs-bt-a, .rs-tap { opacity: 0; }
+.rs-tap { fill: none; stroke: var(--graphite); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; }
+.rs-toastbg { fill: #fff; stroke: var(--graphite); stroke-width: 1.8; }
+.art-app .aw-fly { offset-path: path("M190 317 C214 317 196 172 218 172"); }
+
+/* phone: tap, the button flips to "sent", the ticket flies to the board */
+.art-app .rs-tap { animation: rstap 8s var(--ease) infinite; }
+@keyframes rstap { 0%, 6% { opacity: 0; transform: scale(0.5); } 7% { opacity: 1; transform: scale(0.5); } 9% { opacity: 1; } 14%, 100% { opacity: 0; transform: scale(1.5); } }
+.art-app .rs-btn { animation: rsbtn 8s steps(1) infinite; }
+@keyframes rsbtn { 0%, 7% { fill: var(--yellow); } 8%, 10% { fill: var(--yellow-2); } 11%, 95% { fill: #fff; } 96%, 100% { fill: var(--yellow); } }
+.art-app .rs-bt-a { animation: rsbta 8s steps(1) infinite; }
+@keyframes rsbta { 0%, 10% { opacity: 1; } 11%, 95% { opacity: 0; } 96%, 100% { opacity: 1; } }
+.art-app .rs-bt-b { animation: rsbtb 8s steps(1) infinite; }
+@keyframes rsbtb { 0%, 10% { opacity: 0; } 11%, 95% { opacity: 1; } 96%, 100% { opacity: 0; } }
+.art-app .aw-fly { animation: rsf 8s var(--ease) infinite; }
+@keyframes rsf { 0%, 11% { offset-distance: 0%; opacity: 0; } 13% { opacity: 1; } 25%, 26% { offset-distance: 100%; opacity: 1; } 29%, 100% { offset-distance: 100%; opacity: 0; } }
+
+/* board: the ticket lands in New, then the cook clicks it through Cooking to Ready */
+.art-app .rs-me, .art-app .rs-s7, .art-app .rs-pr, .art-app .rs-s5, .art-app .rs-toast, .art-app .aw-cursor { transform-box: view-box; }
+.art-app .rs-me { animation: rsme 8s var(--ease) infinite; }
+@keyframes rsme {
+  0%, 26% { transform: translateX(-288px); opacity: 0; }
+  29% { transform: translateX(-288px); opacity: 1; }
+  42% { transform: translateX(-288px); }
+  48%, 58% { transform: translateX(-144px); }
+  64%, 94% { transform: none; opacity: 1; }
+  98%, 100% { transform: none; opacity: 0; }
+}
+.art-app .rs-s7 { animation: rss7 8s var(--ease) infinite; }
+@keyframes rss7 { 0%, 23% { transform: none; } 27%, 42% { transform: translateY(66px); } 48%, 100% { transform: none; } }
+.art-app .rs-pr { animation: rspr 8s var(--ease) infinite; }
+@keyframes rspr { 0%, 42% { transform: none; } 46%, 58% { transform: translateY(66px); } 64%, 100% { transform: none; } }
+.art-app .rs-s5 { animation: rss5 8s var(--ease) infinite; }
+@keyframes rss5 { 0%, 58% { transform: translateY(-66px); } 62%, 94% { transform: none; } 99%, 100% { transform: translateY(-66px); } }
+.art-app .rs-new { animation: rsnew 8s var(--ease) infinite; }
+@keyframes rsnew { 0%, 40% { opacity: 1; } 43%, 100% { opacity: 0; } }
+.art-app .rs-tm { animation: rstm 8s var(--ease) infinite; }
+@keyframes rstm { 0%, 44% { opacity: 0; } 48%, 58% { opacity: 1; } 61%, 100% { opacity: 0; } }
+.art-app .rs-ckme { animation: rsckme 8s var(--ease) infinite; }
+@keyframes rsckme { 0%, 60% { opacity: 0; } 64%, 100% { opacity: 1; } }
+.art-app .aw-cursor { animation: rsc 8s var(--ease) infinite; }
+@keyframes rsc {
+  0%, 28% { transform: translate(560px, 330px); opacity: 0; }
+  31% { transform: translate(560px, 330px); opacity: 1; }
+  38% { transform: translate(300px, 176px); }
+  40% { transform: translate(300px, 176px) scale(0.85); }
+  42%, 46% { transform: translate(300px, 176px); }
+  54% { transform: translate(444px, 176px); }
+  56% { transform: translate(444px, 176px) scale(0.85); }
+  58%, 64% { transform: translate(444px, 176px); opacity: 1; }
+  72%, 100% { transform: translate(600px, 300px); opacity: 0; }
+}
+
+/* phone hears back */
+.art-app .rs-toast { animation: rstoast 8s var(--ease) infinite; }
+@keyframes rstoast { 0%, 66% { transform: translateY(-12px); opacity: 0; } 70%, 94% { transform: none; opacity: 1; } 98%, 100% { transform: none; opacity: 0; } }
 
 /* ---------- Process: a project board ---------- */
 .proc { background: var(--cream); color: var(--on-light); padding: clamp(5rem, 10vw, 9rem) 0 clamp(5rem, 11vw, 10rem); border-top: 2px solid var(--graphite); }
@@ -794,6 +850,8 @@ fieldset legend { padding: 0; margin-bottom: 0.75rem; }
   .work-cta .btn { grid-column: 1; grid-row: auto; justify-self: start; }
 }
 @media (max-width: 560px) {
+  /* zoom the app scene onto the kitchen board; the waiter's phone runs off the left edge */
+  .art-app { width: 147%; max-width: none; margin-left: -47%; }
   .row { grid-template-columns: minmax(0, 1fr); }
   .actions .btn { width: 100%; }
   .site-head .head-cta { padding: 0.55rem 0.75rem; font-size: 0.875rem; }
