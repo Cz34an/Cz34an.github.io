@@ -777,14 +777,26 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 .ab-skills span:nth-of-type(3) { color: var(--mint); }
 .ab-skills .plus { width: 0.8em; height: 0.8em; color: var(--yellow); }
 
-/* ---------- Contact: full yellow ---------- */
-.contact { background: var(--yellow); color: var(--graphite); padding: clamp(5rem, 10vw, 9rem) 0; position: relative; overflow: hidden; }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 3rem clamp(2.5rem, 6vw, 6rem); align-items: start; }
+/* ---------- Contact: yellow field, a cream inquiry sheet pinned on it ---------- */
+.contact { background: var(--yellow); color: var(--graphite); padding: clamp(5rem, 10vw, 9rem) 0; position: relative; overflow: hidden; isolation: isolate; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 3rem clamp(2.5rem, 5vw, 5rem); align-items: start; }
+/* the brand "+" as a big outlined form, breaking out of the field's bottom-left corner */
+.contact-plus { position: absolute; z-index: -1; left: calc(var(--edge) - clamp(4rem, 9vw, 9rem)); bottom: clamp(-14rem, -15vw, -5rem); width: clamp(20rem, 38vw, 36rem); height: auto; fill: none; stroke: var(--graphite); stroke-width: 2px; rotate: 12deg; transition: rotate 1.6s var(--ease); }
+.contact-plus path { vector-effect: non-scaling-stroke; }
+.contact:has(.inq-sheet:focus-within) .contact-plus { rotate: 57deg; }
+/* the sheet: cream ground, 2px ink frame, graphite title strip; sits tilted, squares up once you engage */
+.inq-sheet { background: var(--cream); color: var(--graphite); border: 2px solid var(--graphite); rotate: 1deg; transform-origin: 30% 0; transition: rotate 0.7s var(--ease); }
+.inq-sheet:hover, .inq-sheet:focus-within { rotate: 0deg; }
+.inq-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--graphite); color: var(--yellow); padding: 0.95rem clamp(1.25rem, 3vw, 2.25rem); font: 800 clamp(0.95rem, 1.2vw, 1.15rem)/1 var(--display); letter-spacing: -0.03em; }
+.inq-head .plus { width: 0.9em; height: 0.9em; fill: currentColor; transition: transform 0.7s var(--ease); }
+.inq-sheet:focus-within .inq-head .plus { transform: rotate(90deg); }
+.inq-sheet form { padding: clamp(1.5rem, 3.4vw, 2.75rem) clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem); }
 .contact h2 { font-size: clamp(2rem, 4.1vw, 4.4rem); line-height: 1.04; letter-spacing: -0.05em; }
 .rot { display: grid; justify-items: start; overflow: hidden; height: 1.12em; margin-top: 0.08em; }
 .rot-w { grid-area: 1 / 1; display: block; width: max-content; background: var(--graphite); color: var(--yellow); padding: 0 0.14em 0.04em; animation: rot 7.5s var(--ease) infinite both; }
 .rot-w:nth-child(2) { animation-delay: 2.5s; } .rot-w:nth-child(3) { animation-delay: 5s; }
 @keyframes rot { 0% { transform: translateY(105%); } 5%, 30% { transform: none; } 35%, 100% { transform: translateY(-105%); } }
+.contact-intro { position: sticky; top: 7rem; }
 .contact-intro p { margin: 1.75rem 0 0; max-width: 30rem; color: var(--on-yellow-2); font-size: clamp(1.05rem, 0.5vw + 1rem, 1.25rem); }
 .contact-arrow { width: clamp(8rem, 14vw, 13rem); margin-top: clamp(2.5rem, 6vw, 5rem); fill: var(--graphite); animation: push 2.4s var(--ease) infinite; }
 @keyframes push { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
@@ -794,7 +806,7 @@ form { display: grid; gap: 1.75rem; }
 .field { display: grid; gap: 0.35rem; }
 .field > label, fieldset legend { font-weight: 800; font-size: 0.9375rem; }
 .req { color: inherit; }
-.hint { font-weight: 500; color: var(--on-yellow-2); }
+.hint { font-weight: 500; color: var(--on-light-2); }
 .contact input[type="text"], .contact input[type="email"], .contact select, .contact textarea {
   width: 100%; font: 500 1.0625rem/1.4 var(--text); color: var(--graphite);
   background: transparent; border: 0; border-bottom: 2px solid var(--graphite); border-radius: 0;
@@ -805,9 +817,9 @@ form { display: grid; gap: 1.75rem; }
 .contact select { appearance: none; -webkit-appearance: none; padding-right: 2rem; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111210' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 0.25rem center; }
-.contact ::placeholder { color: #5c5730; opacity: 1; }
-.contact input:hover, .contact select:hover, .contact textarea:hover { background-color: rgb(255 255 255 / 0.22); }
-.contact input:focus-visible, .contact select:focus-visible, .contact textarea:focus-visible { outline: none; background-color: rgb(255 255 255 / 0.4); border-bottom-width: 4px; padding-left: 0.6rem; }
+.contact ::placeholder { color: #5e5d54; opacity: 1; }
+.contact input:hover, .contact select:hover, .contact textarea:hover { background-color: var(--cream-2); }
+.contact input:focus-visible, .contact select:focus-visible, .contact textarea:focus-visible { outline: none; background-color: var(--yellow-2); border-bottom-width: 4px; padding-left: 0.6rem; }
 .contact [aria-invalid="true"] { border-bottom-color: var(--danger-light) !important; }
 .error-msg { color: var(--danger-light); font-size: 0.875rem; font-weight: 700; margin: 0; }
 .error-msg:empty { display: none; }
@@ -818,16 +830,17 @@ fieldset legend { padding: 0; margin-bottom: 0.75rem; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .chip span { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.9rem; border: 2px solid var(--graphite); font-size: 0.9375rem; font-weight: 700; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
 .chip .plus { width: 0.65rem; height: 0.65rem; transition: transform 0.35s var(--ease); }
-.chip input:hover + span { background: rgb(255 255 255 / 0.35); }
+.chip input:hover + span { background: var(--yellow); }
 .chip input:checked + span { background: var(--graphite); color: var(--yellow); }
 .chip input:checked + span .plus { transform: rotate(45deg); }
 .chip input:focus-visible + span { outline: 3px solid var(--graphite); outline-offset: 3px; }
-.consent { font-size: 0.875rem; color: var(--on-yellow-2); margin: 0; }
-.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.consent { font-size: 0.875rem; color: var(--on-light-2); margin: 0; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 0 calc(clamp(1.25rem, 3vw, 2.25rem) * -1) calc(clamp(1.5rem, 3vw, 2.25rem) * -1); padding: 1.25rem clamp(1.25rem, 3vw, 2.25rem); border-top: 2px solid var(--graphite); background: var(--yellow); }
+.form-foot .btn { flex: 1 1 auto; justify-content: space-between; }
 .form-status { margin: 0; padding: 1rem 1.1rem; font-weight: 700; border: 2px solid var(--graphite); }
 .form-status[hidden] { display: none; }
 .form-status.is-ok { background: var(--graphite); color: var(--yellow); }
-.form-status.is-error { border-color: var(--danger-light); color: var(--danger-light); background: rgb(255 255 255 / 0.3); }
+.form-status.is-error { border-color: var(--danger-light); color: var(--danger-light); background: var(--cream-2); }
 .spinner { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -896,6 +909,9 @@ fieldset legend { padding: 0; margin-bottom: 0.75rem; }
   .bd-1, .bd-2, .bd-3, .bd-4 { grid-column: 1; margin-top: 0; }
   .bd-art { max-width: 32rem; }
   .contact-arrow { rotate: 90deg; width: 5rem; margin-top: 2rem; }
+  .contact-intro { position: static; }
+  .inq-sheet { rotate: -1deg; margin-inline: -0.35rem; }
+  .contact-plus { left: auto; right: -8.5rem; bottom: auto; top: -7.5rem; width: 15rem; }
 }
 @media (max-width: 760px) {
   .flow-h { display: none; }
@@ -929,6 +945,7 @@ fieldset legend { padding: 0; margin-bottom: 0.75rem; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .art *, .h1-l { animation: none !important; }
   .rot-w { animation: none !important; transform: translateY(105%); }
+  .inq-sheet, .contact-plus { rotate: 0deg !important; transition: none; }
   .rot-w:first-child { transform: none; }
   .as-win *, .as-win *::before, .as-win *::after { animation: none !important; }
   .as-head { left: var(--old); }
