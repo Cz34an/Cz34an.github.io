@@ -93,6 +93,7 @@ body {
   overflow-x: clip;
 }
 ::selection { background: var(--yellow); color: var(--graphite); }
+[data-tone="yellow"] ::selection, .svc-speed ::selection, .hero-field ::selection { background: var(--graphite); color: var(--yellow); }
 ::-webkit-scrollbar { width: 12px; }
 ::-webkit-scrollbar-track { background: var(--graphite); }
 ::-webkit-scrollbar-thumb { background: #3d4038; border: 3px solid var(--graphite); }
@@ -416,10 +417,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 .svc-speed .svc-body { color: var(--on-yellow-2); }
 .svc-app .svc-body { color: var(--on-mint-2); }
 .svc-art { align-self: center; }
-.svc-speed { align-content: space-between; }
-.svc-speed .svc-art { align-self: end; }
-.art-speed .as-gone { animation-name: asg !important; }
-@keyframes asg { 0%, 30% { opacity: 1; } 46%, 88% { opacity: 0; } 100% { opacity: 1; } }
 .art { width: 100%; height: auto; overflow: visible; }
 
 /* web illustration: a click on the site lands as a new inquiry; both windows wear the hero mockup's browser chrome */
@@ -475,22 +472,86 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 .art-web .aw-count { transform-box: fill-box; transform-origin: center; animation: awn 7s var(--ease) infinite; }
 @keyframes awn { 0%, 37% { transform: scale(0); } 42%, 90% { transform: none; } 100% { transform: scale(0); } }
 
-/* speed illustration: load bars shrink from before to after */
-.as-cap { font: 800 15px var(--display); fill: var(--graphite); letter-spacing: -0.02em; }
-.as-before, .as-after { font: 800 12px var(--text); letter-spacing: 0.08em; text-transform: uppercase; fill: var(--graphite); }
-.as-grid { stroke: rgb(17 18 16 / 0.18); stroke-width: 1.5; stroke-dasharray: 3 5; }
-.as-lbl { font: 700 12px var(--text); fill: var(--graphite); }
-.as-bar { fill: none; stroke: var(--graphite); stroke-width: 2.5; transform-box: view-box; }
-.as-line { fill: var(--graphite); }
-.art-speed .as-bar { animation: asb 7s var(--ease) infinite; animation-delay: calc(var(--i) * 0.06s); }
-@keyframes asb {
-  0%, 30% { x: var(--x1); width: var(--w1); fill: rgb(17 18 16 / 0); }
-  46%, 88% { x: var(--x2); width: var(--w2); fill: var(--graphite); }
-  100% { x: var(--x1); width: var(--w1); fill: rgb(17 18 16 / 0); }
+/* speed illustration: an editorial load waterfall drawn straight on the yellow field, in graphite ink.
+   Old bars are hatched (heavy), new ones solid; deep red marks only what was wrong. The "+" playhead
+   crawls through the old site, the bars collapse, then it runs the new one in a fraction of the time.
+   Bar positions are % of 3 seconds. */
+.as-art { align-self: stretch; display: flex; min-height: 0; }
+.as-win { --ink: var(--graphite); --ink-2: var(--on-yellow-2); --bad: var(--danger-light); --old: 97.62%; --new: 27.25%; --hatch: repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 6px); flex: 1; display: flex; flex-direction: column; gap: 1.5rem; color: var(--ink); }
+.as-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+.as-title { margin: 0; font-size: 0.9375rem; font-weight: 800; display: inline-flex; gap: 0.5rem; align-items: center; }
+.as-big { display: grid; margin: 0; font: 800 clamp(2.5rem, 4.6vw, 4.25rem)/0.9 var(--display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.as-big span { grid-area: 1 / 1; justify-self: end; }
+.as-big-old { color: var(--yellow); -webkit-text-stroke: 4px var(--bad); paint-order: stroke fill; }
+.as-big-new { color: var(--ink); opacity: 0; }
+.as-chart { flex: 1; min-height: 19rem; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: 1rem; }
+.as-labels, .as-bars { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 1.25rem; }
+.as-labels span, .as-row { flex: 1; display: flex; align-items: center; min-height: 1.5rem; }
+.as-labels { font-size: 0.8125rem; font-weight: 700; color: var(--ink); }
+.as-gone-l { position: relative; align-self: flex-start; }
+.as-gone-l::after { content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 2px; margin-top: -1px; background: var(--bad); transform: scaleX(0); transform-origin: left; }
+.as-plot { position: relative; border-left: 2px solid var(--ink); }
+.as-gl { position: absolute; top: 1.25rem; bottom: 0; left: var(--p); border-left: 1.5px dashed rgb(17 18 16 / 0.28); }
+.as-bars { position: absolute; inset: 0; }
+.as-row { position: relative; }
+.as-bar { position: absolute; left: var(--l1); width: var(--w1); height: clamp(1rem, 58%, 2.25rem); box-sizing: border-box; background: var(--hatch); background-color: transparent; border: 2px solid var(--ink); }
+.as-head { position: absolute; top: 0.35rem; bottom: 0; left: 0; width: 2.5px; margin-left: -1px; background: var(--ink); }
+.as-plus { position: absolute; top: -0.35rem; left: 50%; width: 0.8rem; max-width: none; height: 0.8rem; translate: -50% 0; fill: var(--ink); }
+.as-axis { grid-column: 2; position: relative; height: 1.75rem; border-top: 2px solid var(--ink); font-size: 0.75rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.as-axis span { position: absolute; top: 0; left: var(--p); padding-top: 0.6rem; translate: -50% 0; white-space: nowrap; }
+.as-axis span::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 0.45rem; margin-left: -1px; background: var(--ink); }
+.as-axis span:first-child { translate: -2px 0; }
+.as-axis span:first-child::before { left: 0; margin-left: 0; }
+.as-axis span:last-child { translate: -100% 0; }
+.as-axis span:last-child::before { left: auto; right: 0; margin-left: 0; }
+.as-legend { display: flex; gap: 0.5rem; margin-left: -0.6rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.as-lg { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.6rem; border: 2px solid transparent; color: var(--ink-2); }
+.as-lg::before { content: ""; width: 1.1rem; height: 0.7rem; border: 2px solid var(--ink); background: var(--hatch); }
+.as-lg-b { border-color: var(--bad); color: var(--ink); }
+.as-lg-a::before { background: var(--ink); }
+
+.as-head { animation: ash 7s linear infinite; }
+@keyframes ash {
+  0%, 3% { left: 0; opacity: 1; }
+  30%, 35% { left: var(--old); opacity: 1; }
+  39% { left: var(--old); opacity: 0; }
+  40% { left: 0; opacity: 0; }
+  46% { left: 0; opacity: 1; }
+  54%, 88% { left: var(--new); opacity: 1; }
+  93% { left: var(--new); opacity: 0; }
+  94% { left: 0; opacity: 0; }
+  100% { left: 0; opacity: 1; }
 }
-.art-speed .as-after { animation: asa 7s var(--ease) infinite; }
-.art-speed .as-before { animation: asa 7s var(--ease) infinite reverse; }
-@keyframes asa { 0%, 38% { opacity: 0; } 46%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+.as-plus { animation: asp 7s var(--ease) infinite; }
+@keyframes asp { 0%, 30% { rotate: 0deg; } 35%, 100% { rotate: 90deg; } }
+.as-bars { animation: asc 7s linear infinite; }
+@keyframes asc {
+  0%, 3% { clip-path: inset(0 100% 0 0); }
+  30% { clip-path: inset(0 calc(100% - var(--old)) 0 0); }
+  31%, 39% { clip-path: inset(0 0 0 0); }
+  40%, 46% { clip-path: inset(0 100% 0 0); }
+  54% { clip-path: inset(0 calc(100% - var(--new)) 0 0); }
+  55%, 92% { clip-path: inset(0 0 0 0); }
+  94%, 100% { clip-path: inset(0 100% 0 0); }
+}
+.as-bar { animation: asb 7s var(--ease) infinite; animation-delay: calc(var(--i) * 0.04s); }
+@keyframes asb {
+  0%, 34% { left: var(--l1); width: var(--w1); background-color: rgb(17 18 16 / 0); }
+  42%, 92% { left: var(--l2); width: var(--w2); background-color: var(--ink); }
+  94%, 100% { left: var(--l1); width: var(--w1); background-color: rgb(17 18 16 / 0); }
+}
+.as-bar.as-gone { animation-name: asg; }
+@keyframes asg { 0%, 34% { opacity: 1; } 40%, 92% { opacity: 0; } 94%, 100% { opacity: 1; } }
+.as-gone-l::after { animation: ass 7s var(--ease) infinite; }
+@keyframes ass { 0%, 34% { transform: scaleX(0); } 42%, 90% { transform: scaleX(1); } 94%, 100% { transform: scaleX(0); } }
+.as-big-old { animation: asbo 7s var(--ease) infinite; }
+.as-big-new { animation: asbn 7s var(--ease) infinite; }
+@keyframes asbo { 0%, 36% { opacity: 1; translate: 0 0; } 41%, 94% { opacity: 0; translate: 0 -0.3em; } 95% { opacity: 0; translate: 0 0.3em; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes asbn { 0%, 53% { opacity: 0; translate: 0 0.3em; } 58%, 88% { opacity: 1; translate: 0 0; } 93%, 100% { opacity: 0; translate: 0 -0.3em; } }
+.as-lg-b { animation: aslb 7s var(--ease) infinite; }
+.as-lg-a { animation: asla 7s var(--ease) infinite; }
+@keyframes aslb { 0%, 35% { border-color: var(--bad); color: var(--ink); } 40%, 92% { border-color: transparent; color: var(--ink-2); } 96%, 100% { border-color: var(--bad); color: var(--ink); } }
+@keyframes asla { 0%, 35% { border-color: transparent; color: var(--ink-2); } 40%, 92% { border-color: var(--ink); color: var(--ink); } 96%, 100% { border-color: transparent; color: var(--ink-2); } }
 
 /* app illustration: a dashboard at work */
 .ap-frame { fill: #fff; stroke: var(--graphite); stroke-width: 2.5; }
@@ -752,5 +813,6 @@ fieldset legend { padding: 0; margin-bottom: 0.75rem; }
   .rot-w { animation: none !important; transform: translateY(105%); }
   .rot-w:first-child { transform: none; }
   .ab-sign path { stroke-dashoffset: 0; }
-  .art-speed .as-after { opacity: 0; }
+  .as-win *, .as-win *::before, .as-win *::after { animation: none !important; }
+  .as-head { left: var(--old); }
 }
