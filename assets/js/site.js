@@ -43,17 +43,26 @@ const FORM_ENDPOINT = "";
   document.querySelectorAll(".cmp").forEach((cmp) => {
     const range = cmp.querySelector(".cmp-range");
     if (!range) return;
-    const set = () => cmp.style.setProperty("--pos", `${range.value}%`);
-    let touched = false;
+    const set = () => {
+      const v = +range.value;
+      cmp.style.setProperty("--pos", `${v}%`);
+      cmp.dataset.side = v > 50 ? "old" : "new";
+    };
+    const vis = cmp.closest(".hero-vis");
+    let turns = 0;
+    const turn = () => { if (vis) vis.style.setProperty("--plus-turns", ++turns); };
+    let touched = false, dragging = false;
     const touch = () => { touched = true; cmp.classList.add("is-touched"); };
-    range.addEventListener("input", () => { touch(); set(); });
-    range.addEventListener("pointerdown", touch);
+    range.addEventListener("input", () => { touch(); set(); if (!dragging) { dragging = true; turn(); } });
+    range.addEventListener("pointerdown", () => { touch(); dragging = true; turn(); });
+    ["pointerup", "pointercancel", "change", "blur"].forEach((ev) => range.addEventListener(ev, () => { dragging = false; }));
     set();
     if (still.matches) return;
     let played = false;
     onView(cmp, (inView) => {
       if (!inView || played || touched) return;
       played = true;
+      setTimeout(turn, 300);
       const keys = [[0, 50], [450, 28], [1100, 72], [1700, 50]];
       const t0 = performance.now() + 700;
       const ease = (t) => 1 - Math.pow(1 - t, 3);
