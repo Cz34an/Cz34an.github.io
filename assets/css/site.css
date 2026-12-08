@@ -798,8 +798,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; text-wrap
 @keyframes rot { 0% { transform: translateY(105%); } 5%, 30% { transform: none; } 35%, 100% { transform: translateY(-105%); } }
 .contact-intro { position: sticky; top: 7rem; }
 .contact-intro p { margin: 1.75rem 0 0; max-width: 30rem; color: var(--on-yellow-2); font-size: clamp(1.05rem, 0.5vw + 1rem, 1.25rem); }
-.contact-arrow { width: clamp(8rem, 14vw, 13rem); margin-top: clamp(2.5rem, 6vw, 5rem); fill: var(--graphite); animation: push 2.4s var(--ease) infinite; }
-@keyframes push { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
 
 form { display: grid; gap: 1.75rem; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
@@ -908,7 +906,6 @@ fieldset legend { padding: 0; margin-bottom: 0.75rem; }
   .board-list { grid-template-columns: minmax(0, 1fr); padding-left: 2.5rem; }
   .bd-1, .bd-2, .bd-3, .bd-4 { grid-column: 1; margin-top: 0; }
   .bd-art { max-width: 32rem; }
-  .contact-arrow { rotate: 90deg; width: 5rem; margin-top: 2rem; }
   .contact-intro { position: static; }
   .inq-sheet { rotate: -1deg; margin-inline: -0.35rem; }
   .contact-plus { left: auto; right: -8.5rem; bottom: auto; top: -7.5rem; width: 15rem; }
